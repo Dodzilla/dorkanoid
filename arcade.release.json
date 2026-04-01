@@ -1,0 +1,36 @@
+{
+  "gameSlug": "tamata-godot-template",
+  "title": "Tamata Godot Template",
+  "version": "0.1.0",
+  "engineVersion": "4.6.1",
+  "entryPath": "index.html",
+  "shortDescription": "Neutral Godot 4.6.1 arcade template with a web shell, bridge, and local config-driven startup.",
+  "description": "Neutral Godot 4.6.1 arcade template for KillaTamata projects. Includes a clean boot shell, browser bridge, local runtime config, repo-local agent guidance, and deterministic export packaging.",
+  "display": {
+    "width": 1280,
+    "height": 720,
+    "mode": "contain",
+    "backgroundColor": "#111827"
+  },
+  "controls": {
+    "primaryAction": "Template-defined",
+    "secondaryAction": "Contextual",
+    "keyboard": [
+      "Arrow keys",
+      "WASD",
+      "Enter",
+      "Space"
+    ],
+    "gamepad": true,
+    "touch": true
+  },
+  "tags": [
+    "template",
+    "godot",
+    "arcade",
+    "web"
+  ],
+  "coverImage": "arcade-cover.svg",
+  "launchPriceUsdMicros": 0,
+  "supportsThreads": false
+}

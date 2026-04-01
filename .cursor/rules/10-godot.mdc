@@ -1,0 +1,14 @@
+---
+description: Godot-specific conventions for this repo
+globs:
+  - "game/**/*.gd"
+  - "game/**/*.tscn"
+alwaysApply: true
+---
+
+- Keep gameplay and placeholder content scene-local when possible.
+- Keep the root structure simple: `Main / World / GUI / Systems`.
+- Put browser bridge and API logic in service or network scripts, not gameplay scripts.
+- Do not add new autoloads unless they are true long-lived global services.
+- Keep starter content small, replaceable, and easy for agents to modify.
+

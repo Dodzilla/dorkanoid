@@ -1,0 +1,85 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/scripts/app/gui_root.gd" id="1"]
+
+[node name="GUI" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1")
+
+[node name="Root" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+
+[node name="ShellPanel" type="PanelContainer" parent="Root"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/ShellPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Root/ShellPanel/VBox"]
+layout_mode = 2
+text = "Tamata Godot Template"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 30
+
+[node name="SubtitleLabel" type="Label" parent="Root/ShellPanel/VBox"]
+layout_mode = 2
+text = "Neutral web-first shell for vibe coding, browser embedding, and safe mock integration."
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="SummaryLabel" type="Label" parent="Root/ShellPanel/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "Environment summary"
+theme_override_font_sizes/font_size = 18
+
+[node name="StatusLabel" type="Label" parent="Root/ShellPanel/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "Status summary"
+theme_override_font_sizes/font_size = 18
+
+[node name="Actions" type="GridContainer" parent="Root/ShellPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+columns = 2
+
+[node name="RefreshConfigButton" type="Button" parent="Root/ShellPanel/VBox/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Reload Config"
+theme_override_font_sizes/font_size = 18
+
+[node name="AnalyticsButton" type="Button" parent="Root/ShellPanel/VBox/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Analytics"
+theme_override_font_sizes/font_size = 18
+
+[node name="FullscreenButton" type="Button" parent="Root/ShellPanel/VBox/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Fullscreen"
+theme_override_font_sizes/font_size = 18
+
+[node name="IntegrationLabel" type="Label" parent="Root/ShellPanel/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "Integration"
+theme_override_font_sizes/font_size = 18
+
+[node name="LogsLabel" type="RichTextLabel" parent="Root/ShellPanel/VBox"]
+layout_mode = 2
+fit_content = true
+scroll_active = false
+bbcode_enabled = true
+custom_minimum_size = Vector2(0, 180)
+theme_override_font_sizes/normal_font_size = 18
+text = "[code]Logs[/code]"

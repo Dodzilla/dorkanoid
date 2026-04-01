@@ -1,0 +1,11 @@
+.godot/
+.import/
+.DS_Store
+.env.local
+.artifacts/
+builds/
+user/
+*.tmp
+*.log
+*.import
+*.uid

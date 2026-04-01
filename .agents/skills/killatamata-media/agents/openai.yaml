@@ -1,0 +1,8 @@
+name: killatamata-media
+version: 0.1.0
+description: Repo-local Killatamata media generation workflow for the Godot arcade template
+allowed-tools:
+  - shell
+  - filesystem
+allow_implicit_invocation: false
+

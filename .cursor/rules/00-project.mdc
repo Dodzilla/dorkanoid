@@ -1,0 +1,14 @@
+---
+description: Project-wide working rules for the Killatamata Godot arcade template
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+- Read `AGENTS.md` before major changes.
+- Assume Godot `4.6.1`.
+- Keep the project web-first and GDScript-only.
+- Use scripts from `scripts/` when available.
+- Prefer the mock API path unless production is explicitly requested.
+- Update docs whenever architecture, commands, or contracts change.
+
