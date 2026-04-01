@@ -1,6 +1,9 @@
 .godot/
 .import/
 .DS_Store
+.env
+.env.*
+!.env.example
 .env.local
 .artifacts/
 builds/
@@ -9,3 +12,10 @@ user/
 *.log
 *.import
 *.uid
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+*.sqlite
+*.db
+*credentials*.json
