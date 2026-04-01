@@ -1,0 +1,186 @@
+{
+  "requestedAt": "2026-04-01T20:20:49.720Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "music",
+  "task": "ace.step.create",
+  "prompt": "Generate a loop-friendly instrumental arcade anthem for a premium neon brick breaker.",
+  "request": {
+    "input": {
+      "tags": "instrumental only, no vocals, no spoken word, premium arcade synthwave breakbeat, neon rain city, glossy electronic pulses, propulsive gameplay loop, sharp drums, bright lead arpeggios, focused energy, web game soundtrack",
+      "lyrics": "[Intro]\ninstrumental only\n\n[Loop]\ninstrumental neon rain arcade pulse\n\n[Bridge]\ninstrumental only\n\n[Final Loop]\ninstrumental neon rain arcade pulse",
+      "qualityPreset": "high_quality",
+      "durationSeconds": 72,
+      "quality": "192k",
+      "bpm": 132,
+      "language": "en"
+    },
+    "idempotencyKey": "dorkanoid-neon-breaker-theme-6f3cfbc152",
+    "referenceCount": 0
+  },
+  "jobId": "pRU8O0urT49IpvzJsYT9",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "baseTierUsdMicros": 110000,
+        "billingDurationSeconds": 90,
+        "durationBillingMode": "requested_duration_band",
+        "durationSeconds": 72,
+        "lyricsChars": 147,
+        "mode": "music_create",
+        "model": "ace_step_audio_1_5",
+        "qualityKbps": 192,
+        "qualityPreset": "high_quality",
+        "qualitySurchargeUsdMicros": 20000,
+        "samplerCfg": 1.2,
+        "steps": 10,
+        "tagsChars": 221,
+        "textCfgScale": 2.7
+      },
+      "stagedInputCount": 0,
+      "usdBalance": "584.442317",
+      "usdBalanceMicros": 584442317,
+      "usdCharged": "0.13",
+      "usdChargedMicros": 130000
+    },
+    "durationEstimateMeta": {
+      "aceStepQualityPreset": "high_quality",
+      "audioBpm": 132,
+      "audioDurationSeconds": 72,
+      "audioLyricsChars": 147,
+      "audioQualityKbps": 192,
+      "audioSamplerCfg": 1.2,
+      "audioSteps": 10,
+      "audioTextCfgScale": 2.7,
+      "height": 1,
+      "megapixels": 0,
+      "task": "ace.step.create",
+      "width": 1
+    },
+    "effectiveInput": {
+      "bpm": 132,
+      "durationSeconds": 72,
+      "language": "en",
+      "lyrics": "[Intro]\ninstrumental only\n\n[Loop]\ninstrumental neon rain arcade pulse\n\n[Bridge]\ninstrumental only\n\n[Final Loop]\ninstrumental neon rain arcade pulse",
+      "quality": "192k",
+      "qualityPreset": "high_quality",
+      "tags": "instrumental only, no vocals, no spoken word, premium arcade synthwave breakbeat, neon rain city, glossy electronic pulses, propulsive gameplay loop, sharp drums, bright lead arpeggios, focused energy, web game soundtrack"
+    },
+    "estimatedDurationSeconds": 5,
+    "externalJobId": "pRU8O0urT49IpvzJsYT9",
+    "idempotentReplay": true,
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "baseTierUsdMicros": 110000,
+      "billingDurationSeconds": 90,
+      "durationBillingMode": "requested_duration_band",
+      "durationSeconds": 72,
+      "lyricsChars": 147,
+      "mode": "music_create",
+      "model": "ace_step_audio_1_5",
+      "qualityKbps": 192,
+      "qualityPreset": "high_quality",
+      "qualitySurchargeUsdMicros": 20000,
+      "samplerCfg": 1.2,
+      "steps": 10,
+      "tagsChars": 221,
+      "textCfgScale": 2.7
+    },
+    "result": {
+      "jobId": "pRU8O0urT49IpvzJsYT9",
+      "status": "completed"
+    },
+    "stagedInputCount": 0,
+    "status": "completed",
+    "task": "ace.step.create",
+    "usdBalance": "584.442317",
+    "usdBalanceMicros": 584442317,
+    "usdCharged": "0.13",
+    "usdChargedMicros": 130000
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "ace.step.create",
+    "externalJobId": "pRU8O0urT49IpvzJsYT9",
+    "status": "completed",
+    "result": {
+      "jobId": "pRU8O0urT49IpvzJsYT9",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "bpm": 132,
+      "durationSeconds": 72,
+      "language": "en",
+      "lyrics": "[Intro]\ninstrumental only\n\n[Loop]\ninstrumental neon rain arcade pulse\n\n[Bridge]\ninstrumental only\n\n[Final Loop]\ninstrumental neon rain arcade pulse",
+      "quality": "192k",
+      "qualityPreset": "high_quality",
+      "tags": "instrumental only, no vocals, no spoken word, premium arcade synthwave breakbeat, neon rain city, glossy electronic pulses, propulsive gameplay loop, sharp drums, bright lead arpeggios, focused energy, web game soundtrack"
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 5,
+    "durationEstimateMeta": {
+      "aceStepQualityPreset": "high_quality",
+      "audioBpm": 132,
+      "audioDurationSeconds": 72,
+      "audioLyricsChars": 147,
+      "audioQualityKbps": 192,
+      "audioSamplerCfg": 1.2,
+      "audioSteps": 10,
+      "audioTextCfgScale": 2.7,
+      "height": 1,
+      "megapixels": 0,
+      "task": "ace.step.create",
+      "width": 1
+    },
+    "billing": {
+      "usdChargedMicros": 130000,
+      "usdCharged": "0.13",
+      "pricingMeta": {
+        "baseTierUsdMicros": 110000,
+        "billingDurationSeconds": 90,
+        "durationBillingMode": "requested_duration_band",
+        "durationSeconds": 72,
+        "lyricsChars": 147,
+        "mode": "music_create",
+        "model": "ace_step_audio_1_5",
+        "qualityKbps": 192,
+        "qualityPreset": "high_quality",
+        "qualitySurchargeUsdMicros": 20000,
+        "samplerCfg": 1.2,
+        "steps": 10,
+        "tagsChars": 221,
+        "textCfgScale": 2.7
+      },
+      "stagedInputCount": 0
+    },
+    "createdAt": "2026-04-01T20:17:05.715Z",
+    "updatedAt": "2026-04-01T20:17:53.715Z",
+    "durationMs": 29145,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/ace_step_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074625431_a864_00001_.opus",
+        "path": "user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/ace_step_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074625431_a864_00001_.opus"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/ace_step_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074625431_a864_00001_.opus",
+    "generatedImageIds": {
+      "audio_node_109": "AUDIO_OUTPUT_PLACEHOLDER_109"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/ace_step_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074625431_a864_00001_.opus"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/ace_step_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074625431_a864_00001_.opus"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/audio/neon_breaker_theme.mp3",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/audio/neon_breaker_theme.mp3",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-YRBZeF/download.opus",
+    "downloadedExtension": "opus",
+    "converted": true
+  }
+}

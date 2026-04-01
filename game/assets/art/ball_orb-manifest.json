@@ -1,0 +1,183 @@
+{
+  "requestedAt": "2026-04-01T20:50:44.613Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "sprite",
+  "task": "image.generate",
+  "prompt": "Create a premium brick-breaker ball sprite inspired by the referenced concept art. Produce one centered arcade ball only, with a perfect circular silhouette, glossy dark graphite core, crisp cyan and magenta energy highlights, strong value contrast, and minimal readable reflections that stay clear at gameplay size. No scenery, no extra shapes, no text, no checkerboard. Put the area outside the ball on a flat solid chroma-green background for clean keying.",
+  "request": {
+    "input": {
+      "prompt": "Create a premium brick-breaker ball sprite inspired by the referenced concept art. Produce one centered arcade ball only, with a perfect circular silhouette, glossy dark graphite core, crisp cyan and magenta energy highlights, strong value contrast, and minimal readable reflections that stay clear at gameplay size. No scenery, no extra shapes, no text, no checkerboard. Put the area outside the ball on a flat solid chroma-green background for clean keying.",
+      "aspectRatio": "1:1",
+      "outputFormat": "png",
+      "referenceImages": [
+        {
+          "mimeType": "image/webp",
+          "inlineBase64Bytes": 629208
+        }
+      ],
+      "width": 1024,
+      "height": 1024,
+      "highDetail": true
+    },
+    "idempotencyKey": "dorkanoid-ball-orb-0b702c3e7e",
+    "referenceCount": 1
+  },
+  "jobId": "FdyRhLGAmT92MOLaVP10",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "height": 1024,
+        "highDetail": true,
+        "megapixels": 1,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 1024
+      },
+      "stagedInputCount": 1,
+      "usdBalance": "584.205051",
+      "usdBalanceMicros": 584205051,
+      "usdCharged": "0.015",
+      "usdChargedMicros": 15000
+    },
+    "durationEstimateMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 1024
+    },
+    "effectiveInput": {
+      "aspectRatio": "1:1",
+      "height": 1024,
+      "highDetail": true,
+      "outputFormat": "png",
+      "prompt": "Create a premium brick-breaker ball sprite inspired by the referenced concept art. Produce one centered arcade ball only, with a perfect circular silhouette, glossy dark graphite core, crisp cyan and magenta energy highlights, strong value contrast, and minimal readable reflections that stay clear at gameplay size. No scenery, no extra shapes, no text, no checkerboard. Put the area outside the ball on a flat solid chroma-green background for clean keying.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_a16b432b742f2df2b3/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": false,
+      "width": 1024
+    },
+    "estimatedDurationSeconds": 15,
+    "externalJobId": "FdyRhLGAmT92MOLaVP10",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "mode": "text2image_ref",
+      "model": "qwen_image",
+      "outputCount": 1,
+      "referenceImageCount": 1,
+      "width": 1024
+    },
+    "result": {
+      "jobId": "FdyRhLGAmT92MOLaVP10"
+    },
+    "stagedInputCount": 1,
+    "task": "image.generate",
+    "usdBalance": "584.205051",
+    "usdBalanceMicros": 584205051,
+    "usdCharged": "0.015",
+    "usdChargedMicros": 15000
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "image.generate",
+    "externalJobId": "FdyRhLGAmT92MOLaVP10",
+    "status": "completed",
+    "result": {
+      "jobId": "FdyRhLGAmT92MOLaVP10",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "aspectRatio": "1:1",
+      "height": 1024,
+      "highDetail": true,
+      "outputFormat": "png",
+      "prompt": "Create a premium brick-breaker ball sprite inspired by the referenced concept art. Produce one centered arcade ball only, with a perfect circular silhouette, glossy dark graphite core, crisp cyan and magenta energy highlights, strong value contrast, and minimal readable reflections that stay clear at gameplay size. No scenery, no extra shapes, no text, no checkerboard. Put the area outside the ball on a flat solid chroma-green background for clean keying.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_a16b432b742f2df2b3/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": false,
+      "width": 1024
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 15,
+    "durationEstimateMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 1024
+    },
+    "billing": {
+      "usdChargedMicros": 15000,
+      "usdCharged": "0.015",
+      "pricingMeta": {
+        "height": 1024,
+        "highDetail": true,
+        "megapixels": 1,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 1024
+      },
+      "stagedInputCount": 1
+    },
+    "createdAt": "2026-04-01T20:50:16.227Z",
+    "updatedAt": "2026-04-01T20:50:41.900Z",
+    "durationMs": 14684,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076615718.png",
+        "path": "user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076615718.png"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076615718.png",
+    "generatedImageIds": {
+      "highres": "fy3Oq7XBC8YY0ENtTVLb"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076615718.png"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076615718.png"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/ball_orb.png",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/ball_orb.png",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-T3TQha/download.png",
+    "downloadedExtension": "png",
+    "converted": true,
+    "alphaCleanup": true
+  }
+}

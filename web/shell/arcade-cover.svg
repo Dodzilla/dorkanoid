@@ -5,6 +5,6 @@
   <path d="M238 220H658V278H518V500H380V278H238V220Z" fill="#98E2C6"/>
   <circle cx="916" cy="250" r="74" fill="#F79009"/>
   <circle cx="996" cy="460" r="96" fill="#7C3AED" fill-opacity="0.36"/>
-  <text x="916" y="594" fill="#EFF7F6" font-family="Trebuchet MS, sans-serif" font-size="48" font-weight="700">Tamata Godot Template</text>
+  <text x="916" y="594" fill="#EFF7F6" font-family="Trebuchet MS, sans-serif" font-size="48" font-weight="700">Dorkanoid</text>
   <text x="916" y="638" fill="#B9C7D5" font-family="Trebuchet MS, sans-serif" font-size="28">Neutral web-first shell for KillaTamata arcade projects</text>
 </svg>

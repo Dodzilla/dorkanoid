@@ -1,0 +1,183 @@
+{
+  "requestedAt": "2026-04-01T20:15:11.745Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "sprite",
+  "task": "image.generate",
+  "prompt": "Extract a single long horizontal player paddle from the referenced concept screenshot. Use the screenshot as the primary source for silhouette, palette, materials, and lighting style. Produce one isolated game sprite on a transparent background, centered with full silhouette visible. Keep the dark metallic base, open amber upper rail, cyan to magenta front light strip, and clean rectangular arcade proportions. This is a player paddle, not a stack of bricks, buttons, capsules, or separate tiles. No text, scenery, or extra props.",
+  "request": {
+    "input": {
+      "prompt": "Extract a single long horizontal player paddle from the referenced concept screenshot. Use the screenshot as the primary source for silhouette, palette, materials, and lighting style. Produce one isolated game sprite on a transparent background, centered with full silhouette visible. Keep the dark metallic base, open amber upper rail, cyan to magenta front light strip, and clean rectangular arcade proportions. This is a player paddle, not a stack of bricks, buttons, capsules, or separate tiles. No text, scenery, or extra props.",
+      "aspectRatio": "1:1",
+      "outputFormat": "png",
+      "referenceImages": [
+        {
+          "mimeType": "image/webp",
+          "inlineBase64Bytes": 629208
+        }
+      ],
+      "width": 1024,
+      "height": 1024,
+      "highDetail": true
+    },
+    "idempotencyKey": "dorkanoid-paddle-core-7d9daee359",
+    "referenceCount": 1
+  },
+  "jobId": "xn0zj2s6PRBMrpTprKRU",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "height": 1024,
+        "highDetail": true,
+        "megapixels": 1,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 1024
+      },
+      "stagedInputCount": 1,
+      "usdBalance": "584.722317",
+      "usdBalanceMicros": 584722317,
+      "usdCharged": "0.015",
+      "usdChargedMicros": 15000
+    },
+    "durationEstimateMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 1024
+    },
+    "effectiveInput": {
+      "aspectRatio": "1:1",
+      "height": 1024,
+      "highDetail": true,
+      "outputFormat": "png",
+      "prompt": "Extract a single long horizontal player paddle from the referenced concept screenshot. Use the screenshot as the primary source for silhouette, palette, materials, and lighting style. Produce one isolated game sprite on a transparent background, centered with full silhouette visible. Keep the dark metallic base, open amber upper rail, cyan to magenta front light strip, and clean rectangular arcade proportions. This is a player paddle, not a stack of bricks, buttons, capsules, or separate tiles. No text, scenery, or extra props.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_14ed3f6602e2601018/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": false,
+      "width": 1024
+    },
+    "estimatedDurationSeconds": 15,
+    "externalJobId": "xn0zj2s6PRBMrpTprKRU",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "mode": "text2image_ref",
+      "model": "qwen_image",
+      "outputCount": 1,
+      "referenceImageCount": 1,
+      "width": 1024
+    },
+    "result": {
+      "jobId": "xn0zj2s6PRBMrpTprKRU"
+    },
+    "stagedInputCount": 1,
+    "task": "image.generate",
+    "usdBalance": "584.722317",
+    "usdBalanceMicros": 584722317,
+    "usdCharged": "0.015",
+    "usdChargedMicros": 15000
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "image.generate",
+    "externalJobId": "xn0zj2s6PRBMrpTprKRU",
+    "status": "completed",
+    "result": {
+      "jobId": "xn0zj2s6PRBMrpTprKRU",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "aspectRatio": "1:1",
+      "height": 1024,
+      "highDetail": true,
+      "outputFormat": "png",
+      "prompt": "Extract a single long horizontal player paddle from the referenced concept screenshot. Use the screenshot as the primary source for silhouette, palette, materials, and lighting style. Produce one isolated game sprite on a transparent background, centered with full silhouette visible. Keep the dark metallic base, open amber upper rail, cyan to magenta front light strip, and clean rectangular arcade proportions. This is a player paddle, not a stack of bricks, buttons, capsules, or separate tiles. No text, scenery, or extra props.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_14ed3f6602e2601018/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": false,
+      "width": 1024
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 15,
+    "durationEstimateMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 1024
+    },
+    "billing": {
+      "usdChargedMicros": 15000,
+      "usdCharged": "0.015",
+      "pricingMeta": {
+        "height": 1024,
+        "highDetail": true,
+        "megapixels": 1,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 1024
+      },
+      "stagedInputCount": 1
+    },
+    "createdAt": "2026-04-01T20:14:44.243Z",
+    "updatedAt": "2026-04-01T20:15:10.273Z",
+    "durationMs": 13816,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074483782.png",
+        "path": "user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074483782.png"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074483782.png",
+    "generatedImageIds": {
+      "highres": "XNz1AhxA71erl7wclcDC"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074483782.png"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074483782.png"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/paddle_core.png",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/paddle_core.png",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-4SkKsv/download.png",
+    "downloadedExtension": "png",
+    "converted": true,
+    "alphaCleanup": true
+  }
+}

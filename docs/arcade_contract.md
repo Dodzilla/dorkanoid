@@ -52,6 +52,6 @@ The host should call `window.KillatamataArcade.setSession(session)` before or sh
 
 ## Compatibility notes
 
-- The current template keeps `supportsThreads=false` in `arcade.release.json`.
+- Dorkanoid keeps `supportsThreads=false` in `arcade.release.json`.
 - Future host integrations should add message names rather than overloading existing payloads.
 - Prefer additive payload fields to preserve backward compatibility.

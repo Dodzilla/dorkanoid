@@ -52,6 +52,6 @@ echo "==> Web export smoke"
 [[ -f "${ROOT}/builds/web/release/arcade.release.json" ]]
 [[ -f "${ROOT}/builds/web/release/arcade_bridge.js" ]]
 [[ -f "${ROOT}/builds/web/release/arcade-cover.svg" ]]
-[[ -f "${ROOT}/builds/web/tamata-godot-template-arcade.zip" ]]
+[[ -f "${ROOT}/builds/web/dorkanoid-arcade.zip" ]]
 
 echo "All checks passed."

@@ -22,4 +22,5 @@ Then rerun `./scripts/check_project.sh`.
 - confirm the output directory passed to `./scripts/generate_media.sh`
 - inspect the generated `*-manifest.json`
 - verify the helper completed without a local filesystem error
-- remember the helper writes placeholders only; real assets should come from your development agent workflow
+- when running real KT jobs, confirm `KILLATAMATA_USE_MOCK=false` and `KILLATAMATA_API_KEY` are set
+- if a sprite comes back with a baked checkerboard background, rerun through the helper rather than copying the raw download by hand so the alpha cleanup step is applied

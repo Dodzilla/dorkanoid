@@ -1,11 +1,11 @@
 {
-  "gameSlug": "tamata-godot-template",
-  "title": "Tamata Godot Template",
+  "gameSlug": "dorkanoid",
+  "title": "Dorkanoid",
   "version": "0.1.0",
   "engineVersion": "4.6.1",
   "entryPath": "index.html",
-  "shortDescription": "Neutral Godot 4.6.1 arcade template with a web shell, bridge, and local config-driven startup.",
-  "description": "Neutral Godot 4.6.1 arcade template for KillaTamata projects. Includes a clean boot shell, browser bridge, local runtime config, repo-local agent guidance, and deterministic export packaging.",
+  "shortDescription": "Neon rain brick breaker with a polished one-level showcase and KT-generated art and audio.",
+  "description": "Dorkanoid is a web-first brick breaker built in Godot 4.6.1 as a KillaTamata media showcase. It includes a polished first level, classic Arkanoid-inspired power drops, custom art/audio generation workflow, and deterministic arcade export packaging.",
   "display": {
     "width": 1280,
     "height": 720,
@@ -13,8 +13,8 @@
     "backgroundColor": "#111827"
   },
   "controls": {
-    "primaryAction": "Template-defined",
-    "secondaryAction": "Contextual",
+    "primaryAction": "Launch / Fire",
+    "secondaryAction": "Pause / Restart",
     "keyboard": [
       "Arrow keys",
       "WASD",
@@ -25,7 +25,8 @@
     "touch": true
   },
   "tags": [
-    "template",
+    "brick-breaker",
+    "breakout-like",
     "godot",
     "arcade",
     "web"

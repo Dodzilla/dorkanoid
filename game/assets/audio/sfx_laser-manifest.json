@@ -1,0 +1,153 @@
+{
+  "requestedAt": "2026-04-01T20:24:04.370Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "sfx",
+  "task": "moss.sound.effect",
+  "prompt": "Twin futuristic paddle laser shot with sharp energy beams and fast decay.",
+  "request": {
+    "input": {
+      "prompt": "Twin futuristic paddle laser shot with sharp energy beams and fast decay.",
+      "durationSeconds": 2,
+      "quality": "128k"
+    },
+    "idempotencyKey": "dorkanoid-sfx-laser-840c088122",
+    "referenceCount": 0
+  },
+  "jobId": "1aQQPeVsD5gWmDqXwdbU",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "baseTierUsdMicros": 10000,
+        "billingDurationSeconds": 2,
+        "durationBillingMode": "requested_duration_band",
+        "durationSeconds": 2,
+        "maxNewTokens": 1024,
+        "mode": "text_to_sound_effect",
+        "model": "moss_sound_effect",
+        "promptChars": 73,
+        "tokenSurchargeUsdMicros": 0,
+        "topK": 50
+      },
+      "stagedInputCount": 0,
+      "usdBalance": "584.362317",
+      "usdBalanceMicros": 584362317,
+      "usdCharged": "0.01",
+      "usdChargedMicros": 10000
+    },
+    "durationEstimateMeta": {
+      "audioDurationSeconds": 2,
+      "audioMaxNewTokens": 1024,
+      "audioPromptChars": 73,
+      "audioQualityKbps": 128,
+      "audioTopK": 50,
+      "height": 1,
+      "megapixels": 0,
+      "task": "moss.sound.effect",
+      "width": 1
+    },
+    "effectiveInput": {
+      "durationSeconds": 2,
+      "prompt": "Twin futuristic paddle laser shot with sharp energy beams and fast decay.",
+      "quality": "128k"
+    },
+    "estimatedDurationSeconds": 1,
+    "externalJobId": "1aQQPeVsD5gWmDqXwdbU",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "baseTierUsdMicros": 10000,
+      "billingDurationSeconds": 2,
+      "durationBillingMode": "requested_duration_band",
+      "durationSeconds": 2,
+      "maxNewTokens": 1024,
+      "mode": "text_to_sound_effect",
+      "model": "moss_sound_effect",
+      "promptChars": 73,
+      "tokenSurchargeUsdMicros": 0,
+      "topK": 50
+    },
+    "result": {
+      "jobId": "1aQQPeVsD5gWmDqXwdbU"
+    },
+    "stagedInputCount": 0,
+    "task": "moss.sound.effect",
+    "usdBalance": "584.362317",
+    "usdBalanceMicros": 584362317,
+    "usdCharged": "0.01",
+    "usdChargedMicros": 10000
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "moss.sound.effect",
+    "externalJobId": "1aQQPeVsD5gWmDqXwdbU",
+    "status": "completed",
+    "result": {
+      "jobId": "1aQQPeVsD5gWmDqXwdbU",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "durationSeconds": 2,
+      "prompt": "Twin futuristic paddle laser shot with sharp energy beams and fast decay.",
+      "quality": "128k"
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 1,
+    "durationEstimateMeta": {
+      "audioDurationSeconds": 2,
+      "audioMaxNewTokens": 1024,
+      "audioPromptChars": 73,
+      "audioQualityKbps": 128,
+      "audioTopK": 50,
+      "height": 1,
+      "megapixels": 0,
+      "task": "moss.sound.effect",
+      "width": 1
+    },
+    "billing": {
+      "usdChargedMicros": 10000,
+      "usdCharged": "0.01",
+      "pricingMeta": {
+        "baseTierUsdMicros": 10000,
+        "billingDurationSeconds": 2,
+        "durationBillingMode": "requested_duration_band",
+        "durationSeconds": 2,
+        "maxNewTokens": 1024,
+        "mode": "text_to_sound_effect",
+        "model": "moss_sound_effect",
+        "promptChars": 73,
+        "tokenSurchargeUsdMicros": 0,
+        "topK": 50
+      },
+      "stagedInputCount": 0
+    },
+    "createdAt": "2026-04-01T20:22:34.463Z",
+    "updatedAt": "2026-04-01T20:24:02.316Z",
+    "durationMs": 12040,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074954262_365e_00001_.opus",
+        "path": "user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074954262_365e_00001_.opus"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074954262_365e_00001_.opus",
+    "generatedImageIds": {
+      "audio_node_4": "AUDIO_OUTPUT_PLACEHOLDER_4"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074954262_365e_00001_.opus"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074954262_365e_00001_.opus"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/audio/sfx_laser.wav",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/audio/sfx_laser.wav",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-oscPoQ/download.opus",
+    "downloadedExtension": "opus",
+    "converted": true
+  }
+}

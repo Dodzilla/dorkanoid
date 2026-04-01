@@ -1,0 +1,183 @@
+{
+  "requestedAt": "2026-04-01T20:26:01.062Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "background",
+  "task": "image.generate",
+  "prompt": "Create a clean gameplay background plate for a premium neon brick breaker inspired by the provided concept image. Keep the rainy alley mood, reflective wet pavement, dense city signage, deep perspective, and cool magenta gold palette. Remove all game objects, UI, pickups, symbols, floating icons, and center-lane props. Leave a clean open center lane for gameplay.",
+  "request": {
+    "input": {
+      "prompt": "Create a clean gameplay background plate for a premium neon brick breaker inspired by the provided concept image. Keep the rainy alley mood, reflective wet pavement, dense city signage, deep perspective, and cool magenta gold palette. Remove all game objects, UI, pickups, symbols, floating icons, and center-lane props. Leave a clean open center lane for gameplay.",
+      "aspectRatio": "16:9",
+      "outputFormat": "webp",
+      "referenceImages": [
+        {
+          "mimeType": "image/webp",
+          "inlineBase64Bytes": 629208
+        }
+      ],
+      "width": 1920,
+      "height": 1088,
+      "highDetail": true
+    },
+    "idempotencyKey": "dorkanoid-gameplay-background-37df4a3546",
+    "referenceCount": 1
+  },
+  "jobId": "M3E4VeTsacSKzNpQLD4n",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "height": 1088,
+        "highDetail": true,
+        "megapixels": 1.9921875,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 1920
+      },
+      "stagedInputCount": 1,
+      "usdBalance": "584.242551",
+      "usdBalanceMicros": 584242551,
+      "usdCharged": "0.029883",
+      "usdChargedMicros": 29883
+    },
+    "durationEstimateMeta": {
+      "height": 1088,
+      "highDetail": true,
+      "megapixels": 1.9921875,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 1920
+    },
+    "effectiveInput": {
+      "aspectRatio": "16:9",
+      "height": 1088,
+      "highDetail": true,
+      "outputFormat": "webp",
+      "prompt": "Create a clean gameplay background plate for a premium neon brick breaker inspired by the provided concept image. Keep the rainy alley mood, reflective wet pavement, dense city signage, deep perspective, and cool magenta gold palette. Remove all game objects, UI, pickups, symbols, floating icons, and center-lane props. Leave a clean open center lane for gameplay.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_3eeb15b8ae7d7b2a59/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": false,
+      "width": 1920
+    },
+    "estimatedDurationSeconds": 23,
+    "externalJobId": "M3E4VeTsacSKzNpQLD4n",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "height": 1088,
+      "highDetail": true,
+      "megapixels": 1.9921875,
+      "mode": "text2image_ref",
+      "model": "qwen_image",
+      "outputCount": 1,
+      "referenceImageCount": 1,
+      "width": 1920
+    },
+    "result": {
+      "jobId": "M3E4VeTsacSKzNpQLD4n"
+    },
+    "stagedInputCount": 1,
+    "task": "image.generate",
+    "usdBalance": "584.242551",
+    "usdBalanceMicros": 584242551,
+    "usdCharged": "0.029883",
+    "usdChargedMicros": 29883
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "image.generate",
+    "externalJobId": "M3E4VeTsacSKzNpQLD4n",
+    "status": "completed",
+    "result": {
+      "jobId": "M3E4VeTsacSKzNpQLD4n",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "aspectRatio": "16:9",
+      "height": 1088,
+      "highDetail": true,
+      "outputFormat": "webp",
+      "prompt": "Create a clean gameplay background plate for a premium neon brick breaker inspired by the provided concept image. Keep the rainy alley mood, reflective wet pavement, dense city signage, deep perspective, and cool magenta gold palette. Remove all game objects, UI, pickups, symbols, floating icons, and center-lane props. Leave a clean open center lane for gameplay.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_3eeb15b8ae7d7b2a59/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": false,
+      "width": 1920
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 23,
+    "durationEstimateMeta": {
+      "height": 1088,
+      "highDetail": true,
+      "megapixels": 1.9921875,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 1920
+    },
+    "billing": {
+      "usdChargedMicros": 29883,
+      "usdCharged": "0.029883",
+      "pricingMeta": {
+        "height": 1088,
+        "highDetail": true,
+        "megapixels": 1.9921875,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 1920
+      },
+      "stagedInputCount": 1
+    },
+    "createdAt": "2026-04-01T20:25:39.350Z",
+    "updatedAt": "2026-04-01T20:25:58.031Z",
+    "durationMs": 12615,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075139012.webp",
+        "path": "user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075139012.webp"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075139012.webp",
+    "generatedImageIds": {
+      "highres": "N4WfzfeWZzVlPz0HI6UK"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075139012.webp"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075139012.webp"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/gameplay_background.webp",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/gameplay_background.webp",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-mZlGhR/download.webp",
+    "downloadedExtension": "webp",
+    "converted": false,
+    "alphaCleanup": false
+  }
+}

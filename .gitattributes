@@ -6,4 +6,10 @@
 *.zip binary
 *.ogg binary
 *.wav binary
-
+game/assets/art/*.png filter=lfs diff=lfs merge=lfs -text
+game/assets/art/*.webp filter=lfs diff=lfs merge=lfs -text
+game/assets/audio/*.ogg filter=lfs diff=lfs merge=lfs -text
+game/assets/audio/*.wav filter=lfs diff=lfs merge=lfs -text
+game/assets/audio/*.mp3 filter=lfs diff=lfs merge=lfs -text
+game/assets/audio/*.flac filter=lfs diff=lfs merge=lfs -text
+concept/generated/*.webp filter=lfs diff=lfs merge=lfs -text

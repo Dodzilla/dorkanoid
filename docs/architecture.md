@@ -2,7 +2,7 @@
 
 ## Root scene
 
-The template uses a small explicit root scene:
+Dorkanoid keeps the small explicit root scene:
 
 ```text
 Main
@@ -15,8 +15,8 @@ Main
 ## Responsibilities
 
 - `Main`: shell initialization, service wiring, and runtime config refresh
-- `World`: neutral placeholder world content that is safe to replace
-- `GUI`: template overlay that reports environment, bridge state, and config/session status
+- `World`: the brick-breaker game board, one curated level, input handling, power-up system, particles, and asset hooks
+- `GUI`: score/lives HUD, overlay panels, and shell controls for restart, mute, and fullscreen
 - `Systems`: local root-only services that do not belong in autoloads
 
 ## Autoload policy
@@ -28,6 +28,12 @@ Only these autoloads are approved:
 - `FeatureFlags`
 
 Scene-local logic should stay in scenes and scripts under `game/scenes/` and `game/scripts/`.
+
+## Gameplay notes
+
+- The game loop currently lives in `game/scripts/app/world_root.gd` to keep the playable first level local to the scene.
+- Asset loading is path-driven and optional; missing files fall back to code-drawn visuals so the repo still boots before a real KT asset run.
+- KT-generated art and audio are expected in `game/assets/art/` and `game/assets/audio/`.
 
 ## Service boundaries
 

@@ -1,0 +1,153 @@
+{
+  "requestedAt": "2026-04-01T20:24:21.281Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "sfx",
+  "task": "moss.sound.effect",
+  "prompt": "Arcade fail cue with energy collapse, short drop, and clean ending.",
+  "request": {
+    "input": {
+      "prompt": "Arcade fail cue with energy collapse, short drop, and clean ending.",
+      "durationSeconds": 3,
+      "quality": "128k"
+    },
+    "idempotencyKey": "dorkanoid-sfx-life-lost-26f6c59c61",
+    "referenceCount": 0
+  },
+  "jobId": "RoILKv12wRqfGI74w5GY",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "baseTierUsdMicros": 20000,
+        "billingDurationSeconds": 5,
+        "durationBillingMode": "requested_duration_band",
+        "durationSeconds": 3,
+        "maxNewTokens": 1024,
+        "mode": "text_to_sound_effect",
+        "model": "moss_sound_effect",
+        "promptChars": 67,
+        "tokenSurchargeUsdMicros": 0,
+        "topK": 50
+      },
+      "stagedInputCount": 0,
+      "usdBalance": "584.342317",
+      "usdBalanceMicros": 584342317,
+      "usdCharged": "0.02",
+      "usdChargedMicros": 20000
+    },
+    "durationEstimateMeta": {
+      "audioDurationSeconds": 3,
+      "audioMaxNewTokens": 1024,
+      "audioPromptChars": 67,
+      "audioQualityKbps": 128,
+      "audioTopK": 50,
+      "height": 1,
+      "megapixels": 0,
+      "task": "moss.sound.effect",
+      "width": 1
+    },
+    "effectiveInput": {
+      "durationSeconds": 3,
+      "prompt": "Arcade fail cue with energy collapse, short drop, and clean ending.",
+      "quality": "128k"
+    },
+    "estimatedDurationSeconds": 2,
+    "externalJobId": "RoILKv12wRqfGI74w5GY",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "baseTierUsdMicros": 20000,
+      "billingDurationSeconds": 5,
+      "durationBillingMode": "requested_duration_band",
+      "durationSeconds": 3,
+      "maxNewTokens": 1024,
+      "mode": "text_to_sound_effect",
+      "model": "moss_sound_effect",
+      "promptChars": 67,
+      "tokenSurchargeUsdMicros": 0,
+      "topK": 50
+    },
+    "result": {
+      "jobId": "RoILKv12wRqfGI74w5GY"
+    },
+    "stagedInputCount": 0,
+    "task": "moss.sound.effect",
+    "usdBalance": "584.342317",
+    "usdBalanceMicros": 584342317,
+    "usdCharged": "0.02",
+    "usdChargedMicros": 20000
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "moss.sound.effect",
+    "externalJobId": "RoILKv12wRqfGI74w5GY",
+    "status": "completed",
+    "result": {
+      "jobId": "RoILKv12wRqfGI74w5GY",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "durationSeconds": 3,
+      "prompt": "Arcade fail cue with energy collapse, short drop, and clean ending.",
+      "quality": "128k"
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 2,
+    "durationEstimateMeta": {
+      "audioDurationSeconds": 3,
+      "audioMaxNewTokens": 1024,
+      "audioPromptChars": 67,
+      "audioQualityKbps": 128,
+      "audioTopK": 50,
+      "height": 1,
+      "megapixels": 0,
+      "task": "moss.sound.effect",
+      "width": 1
+    },
+    "billing": {
+      "usdChargedMicros": 20000,
+      "usdCharged": "0.02",
+      "pricingMeta": {
+        "baseTierUsdMicros": 20000,
+        "billingDurationSeconds": 5,
+        "durationBillingMode": "requested_duration_band",
+        "durationSeconds": 3,
+        "maxNewTokens": 1024,
+        "mode": "text_to_sound_effect",
+        "model": "moss_sound_effect",
+        "promptChars": 67,
+        "tokenSurchargeUsdMicros": 0,
+        "topK": 50
+      },
+      "stagedInputCount": 0
+    },
+    "createdAt": "2026-04-01T20:24:04.989Z",
+    "updatedAt": "2026-04-01T20:24:17.101Z",
+    "durationMs": 4210,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075044807_bab7_00001_.opus",
+        "path": "user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075044807_bab7_00001_.opus"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075044807_bab7_00001_.opus",
+    "generatedImageIds": {
+      "audio_node_4": "AUDIO_OUTPUT_PLACEHOLDER_4"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075044807_bab7_00001_.opus"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075044807_bab7_00001_.opus"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/audio/sfx_life_lost.wav",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/audio/sfx_life_lost.wav",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-4rpA36/download.opus",
+    "downloadedExtension": "opus",
+    "converted": true
+  }
+}

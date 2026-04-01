@@ -1,0 +1,183 @@
+{
+  "requestedAt": "2026-04-01T20:17:04.784Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "sprite",
+  "task": "image.generate",
+  "prompt": "Extract a single premium power-up capsule from the referenced concept screenshot. Use the screenshot as the primary source for palette, lighting, and arcade materials. Produce one isolated horizontal pickup sprite on a transparent background, centered with full silhouette visible. Keep a glossy dark shell, a bright internal light panel, and a clean readable center space for in-game letters. This is a short pickup capsule, not a paddle and not a brick. No text, scenery, or extra props.",
+  "request": {
+    "input": {
+      "prompt": "Extract a single premium power-up capsule from the referenced concept screenshot. Use the screenshot as the primary source for palette, lighting, and arcade materials. Produce one isolated horizontal pickup sprite on a transparent background, centered with full silhouette visible. Keep a glossy dark shell, a bright internal light panel, and a clean readable center space for in-game letters. This is a short pickup capsule, not a paddle and not a brick. No text, scenery, or extra props.",
+      "aspectRatio": "1:1",
+      "outputFormat": "png",
+      "referenceImages": [
+        {
+          "mimeType": "image/webp",
+          "inlineBase64Bytes": 629208
+        }
+      ],
+      "width": 1024,
+      "height": 1024,
+      "highDetail": true
+    },
+    "idempotencyKey": "dorkanoid-powerup-capsule-328f107d28",
+    "referenceCount": 1
+  },
+  "jobId": "jRrCeJ6WqlMARrNE9cvq",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "height": 1024,
+        "highDetail": true,
+        "megapixels": 1,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 1024
+      },
+      "stagedInputCount": 1,
+      "usdBalance": "584.632317",
+      "usdBalanceMicros": 584632317,
+      "usdCharged": "0.015",
+      "usdChargedMicros": 15000
+    },
+    "durationEstimateMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 1024
+    },
+    "effectiveInput": {
+      "aspectRatio": "1:1",
+      "height": 1024,
+      "highDetail": true,
+      "outputFormat": "png",
+      "prompt": "Extract a single premium power-up capsule from the referenced concept screenshot. Use the screenshot as the primary source for palette, lighting, and arcade materials. Produce one isolated horizontal pickup sprite on a transparent background, centered with full silhouette visible. Keep a glossy dark shell, a bright internal light panel, and a clean readable center space for in-game letters. This is a short pickup capsule, not a paddle and not a brick. No text, scenery, or extra props.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_9bb81209db71969658/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": false,
+      "width": 1024
+    },
+    "estimatedDurationSeconds": 15,
+    "externalJobId": "jRrCeJ6WqlMARrNE9cvq",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "mode": "text2image_ref",
+      "model": "qwen_image",
+      "outputCount": 1,
+      "referenceImageCount": 1,
+      "width": 1024
+    },
+    "result": {
+      "jobId": "jRrCeJ6WqlMARrNE9cvq"
+    },
+    "stagedInputCount": 1,
+    "task": "image.generate",
+    "usdBalance": "584.632317",
+    "usdBalanceMicros": 584632317,
+    "usdCharged": "0.015",
+    "usdChargedMicros": 15000
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "image.generate",
+    "externalJobId": "jRrCeJ6WqlMARrNE9cvq",
+    "status": "completed",
+    "result": {
+      "jobId": "jRrCeJ6WqlMARrNE9cvq",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "aspectRatio": "1:1",
+      "height": 1024,
+      "highDetail": true,
+      "outputFormat": "png",
+      "prompt": "Extract a single premium power-up capsule from the referenced concept screenshot. Use the screenshot as the primary source for palette, lighting, and arcade materials. Produce one isolated horizontal pickup sprite on a transparent background, centered with full silhouette visible. Keep a glossy dark shell, a bright internal light panel, and a clean readable center space for in-game letters. This is a short pickup capsule, not a paddle and not a brick. No text, scenery, or extra props.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_9bb81209db71969658/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": false,
+      "width": 1024
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 15,
+    "durationEstimateMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 1024
+    },
+    "billing": {
+      "usdChargedMicros": 15000,
+      "usdCharged": "0.015",
+      "pricingMeta": {
+        "height": 1024,
+        "highDetail": true,
+        "megapixels": 1,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 1024
+      },
+      "stagedInputCount": 1
+    },
+    "createdAt": "2026-04-01T20:16:47.863Z",
+    "updatedAt": "2026-04-01T20:17:03.439Z",
+    "durationMs": 11466,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074607558.png",
+        "path": "user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074607558.png"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074607558.png",
+    "generatedImageIds": {
+      "highres": "ltRHvRTX7luyfzIWnBEz"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074607558.png"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074607558.png"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/powerup_capsule.png",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/powerup_capsule.png",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-w6CLAM/download.png",
+    "downloadedExtension": "png",
+    "converted": true,
+    "alphaCleanup": true
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "requestedAt": "2026-04-01T20:24:38.155Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "sfx",
+  "task": "moss.sound.effect",
+  "prompt": "Triumphant short arcade clear sting with neon flourish and confident finish.",
+  "request": {
+    "input": {
+      "prompt": "Triumphant short arcade clear sting with neon flourish and confident finish.",
+      "durationSeconds": 3,
+      "quality": "128k"
+    },
+    "idempotencyKey": "dorkanoid-sfx-level-clear-1e50f9742a",
+    "referenceCount": 0
+  },
+  "jobId": "F8F8wTOMwsWw9SJiEZts",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "baseTierUsdMicros": 20000,
+        "billingDurationSeconds": 5,
+        "durationBillingMode": "requested_duration_band",
+        "durationSeconds": 3,
+        "maxNewTokens": 1024,
+        "mode": "text_to_sound_effect",
+        "model": "moss_sound_effect",
+        "promptChars": 76,
+        "tokenSurchargeUsdMicros": 0,
+        "topK": 50
+      },
+      "stagedInputCount": 0,
+      "usdBalance": "584.322317",
+      "usdBalanceMicros": 584322317,
+      "usdCharged": "0.02",
+      "usdChargedMicros": 20000
+    },
+    "durationEstimateMeta": {
+      "audioDurationSeconds": 3,
+      "audioMaxNewTokens": 1024,
+      "audioPromptChars": 76,
+      "audioQualityKbps": 128,
+      "audioTopK": 50,
+      "height": 1,
+      "megapixels": 0,
+      "task": "moss.sound.effect",
+      "width": 1
+    },
+    "effectiveInput": {
+      "durationSeconds": 3,
+      "prompt": "Triumphant short arcade clear sting with neon flourish and confident finish.",
+      "quality": "128k"
+    },
+    "estimatedDurationSeconds": 2,
+    "externalJobId": "F8F8wTOMwsWw9SJiEZts",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "baseTierUsdMicros": 20000,
+      "billingDurationSeconds": 5,
+      "durationBillingMode": "requested_duration_band",
+      "durationSeconds": 3,
+      "maxNewTokens": 1024,
+      "mode": "text_to_sound_effect",
+      "model": "moss_sound_effect",
+      "promptChars": 76,
+      "tokenSurchargeUsdMicros": 0,
+      "topK": 50
+    },
+    "result": {
+      "jobId": "F8F8wTOMwsWw9SJiEZts"
+    },
+    "stagedInputCount": 0,
+    "task": "moss.sound.effect",
+    "usdBalance": "584.322317",
+    "usdBalanceMicros": 584322317,
+    "usdCharged": "0.02",
+    "usdChargedMicros": 20000
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "moss.sound.effect",
+    "externalJobId": "F8F8wTOMwsWw9SJiEZts",
+    "status": "completed",
+    "result": {
+      "jobId": "F8F8wTOMwsWw9SJiEZts",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "durationSeconds": 3,
+      "prompt": "Triumphant short arcade clear sting with neon flourish and confident finish.",
+      "quality": "128k"
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 2,
+    "durationEstimateMeta": {
+      "audioDurationSeconds": 3,
+      "audioMaxNewTokens": 1024,
+      "audioPromptChars": 76,
+      "audioQualityKbps": 128,
+      "audioTopK": 50,
+      "height": 1,
+      "megapixels": 0,
+      "task": "moss.sound.effect",
+      "width": 1
+    },
+    "billing": {
+      "usdChargedMicros": 20000,
+      "usdCharged": "0.02",
+      "pricingMeta": {
+        "baseTierUsdMicros": 20000,
+        "billingDurationSeconds": 5,
+        "durationBillingMode": "requested_duration_band",
+        "durationSeconds": 3,
+        "maxNewTokens": 1024,
+        "mode": "text_to_sound_effect",
+        "model": "moss_sound_effect",
+        "promptChars": 76,
+        "tokenSurchargeUsdMicros": 0,
+        "topK": 50
+      },
+      "stagedInputCount": 0
+    },
+    "createdAt": "2026-04-01T20:24:21.917Z",
+    "updatedAt": "2026-04-01T20:24:33.247Z",
+    "durationMs": 4006,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075061728_0f95_00001_.opus",
+        "path": "user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075061728_0f95_00001_.opus"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075061728_0f95_00001_.opus",
+    "generatedImageIds": {
+      "audio_node_4": "AUDIO_OUTPUT_PLACEHOLDER_4"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075061728_0f95_00001_.opus"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/audio/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/moss_sfx_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775075061728_0f95_00001_.opus"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/audio/sfx_level_clear.wav",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/audio/sfx_level_clear.wav",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-MdRtqA/download.opus",
+    "downloadedExtension": "opus",
+    "converted": true
+  }
+}

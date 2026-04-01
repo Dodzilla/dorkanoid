@@ -1,18 +1,22 @@
 extends Node
 
 @onready var _browser_bridge: BrowserBridge = $Systems/BrowserBridge
+@onready var _world_root = $World
+@onready var _gui_root = $GUI
 
 
 func _ready() -> void:
 	add_to_group("template_root")
 	_browser_bridge.bridge_state_changed.connect(_on_bridge_state_changed)
 	_browser_bridge.host_message_received.connect(_on_host_message_received)
+	if _gui_root.has_method("bind_world"):
+		_gui_root.call("bind_world", _world_root)
 	call_deferred("_boot")
 
 
 func _boot() -> void:
 	FeatureFlags.reload_from_environment()
-	AppState.log_message("Initializing template shell.")
+	AppState.log_message("Initializing Dorkanoid shell.")
 	refresh_runtime_config()
 	_browser_bridge.send_to_host("game.ready", {
 		"projectName": ProjectSettings.get_setting("application/config/name"),

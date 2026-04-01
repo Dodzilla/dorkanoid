@@ -1,0 +1,184 @@
+{
+  "requestedAt": "2026-04-01T20:14:42.121Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "background",
+  "task": "image.generate",
+  "prompt": "Create a polished splash image for a premium web brick breaker using the referenced concept art as the visual anchor. Show a dramatic hero composition with a luminous paddle, energized ball, and a towering neon brick wall over a rain-soaked alley. Keep the mood cinematic, glossy, readable, and arcade-focused. No title text.",
+  "request": {
+    "input": {
+      "prompt": "Create a polished splash image for a premium web brick breaker using the referenced concept art as the visual anchor. Show a dramatic hero composition with a luminous paddle, energized ball, and a towering neon brick wall over a rain-soaked alley. Keep the mood cinematic, glossy, readable, and arcade-focused. No title text.",
+      "aspectRatio": "16:9",
+      "outputFormat": "webp",
+      "referenceImages": [
+        {
+          "mimeType": "image/webp",
+          "inlineBase64Bytes": 629208
+        }
+      ],
+      "width": 2048,
+      "height": 1152,
+      "highDetail": true,
+      "upscale": true
+    },
+    "idempotencyKey": "dorkanoid-splash-screen-4e5b38e174",
+    "referenceCount": 1
+  },
+  "jobId": "f5YAbn22EpayRoqqaHSa",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "height": 1152,
+        "highDetail": true,
+        "megapixels": 2.25,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 2048
+      },
+      "stagedInputCount": 1,
+      "usdBalance": "584.737317",
+      "usdBalanceMicros": 584737317,
+      "usdCharged": "0.03375",
+      "usdChargedMicros": 33750
+    },
+    "durationEstimateMeta": {
+      "height": 1152,
+      "highDetail": true,
+      "megapixels": 2.25,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 2048
+    },
+    "effectiveInput": {
+      "aspectRatio": "16:9",
+      "height": 1152,
+      "highDetail": true,
+      "outputFormat": "webp",
+      "prompt": "Create a polished splash image for a premium web brick breaker using the referenced concept art as the visual anchor. Show a dramatic hero composition with a luminous paddle, energized ball, and a towering neon brick wall over a rain-soaked alley. Keep the mood cinematic, glossy, readable, and arcade-focused. No title text.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_05851987edcc85a873/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": true,
+      "width": 2048
+    },
+    "estimatedDurationSeconds": 25,
+    "externalJobId": "f5YAbn22EpayRoqqaHSa",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "height": 1152,
+      "highDetail": true,
+      "megapixels": 2.25,
+      "mode": "text2image_ref",
+      "model": "qwen_image",
+      "outputCount": 1,
+      "referenceImageCount": 1,
+      "width": 2048
+    },
+    "result": {
+      "jobId": "f5YAbn22EpayRoqqaHSa"
+    },
+    "stagedInputCount": 1,
+    "task": "image.generate",
+    "usdBalance": "584.737317",
+    "usdBalanceMicros": 584737317,
+    "usdCharged": "0.03375",
+    "usdChargedMicros": 33750
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "image.generate",
+    "externalJobId": "f5YAbn22EpayRoqqaHSa",
+    "status": "completed",
+    "result": {
+      "jobId": "f5YAbn22EpayRoqqaHSa",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "aspectRatio": "16:9",
+      "height": 1152,
+      "highDetail": true,
+      "outputFormat": "webp",
+      "prompt": "Create a polished splash image for a premium web brick breaker using the referenced concept art as the visual anchor. Show a dramatic hero composition with a luminous paddle, energized ball, and a towering neon brick wall over a rain-soaked alley. Keep the mood cinematic, glossy, readable, and arcade-focused. No title text.",
+      "referenceImageHeights": [
+        1080
+      ],
+      "referenceImageNeeds4MpCap": [
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_05851987edcc85a873/image_generate_reference_1.webp"
+      ],
+      "referenceImageWidths": [
+        1920
+      ],
+      "upscale": true,
+      "width": 2048
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 25,
+    "durationEstimateMeta": {
+      "height": 1152,
+      "highDetail": true,
+      "megapixels": 2.25,
+      "referenceImageCount": 1,
+      "task": "image.generate",
+      "width": 2048
+    },
+    "billing": {
+      "usdChargedMicros": 33750,
+      "usdCharged": "0.03375",
+      "pricingMeta": {
+        "height": 1152,
+        "highDetail": true,
+        "megapixels": 2.25,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 1,
+        "width": 2048
+      },
+      "stagedInputCount": 1
+    },
+    "createdAt": "2026-04-01T20:14:04.686Z",
+    "updatedAt": "2026-04-01T20:14:36.508Z",
+    "durationMs": 24657,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074444250.webp",
+        "path": "user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074444250.webp"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074444250.webp",
+    "generatedImageIds": {
+      "highres": "7kSoeBWKdiJb29ADg95h"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074444250.webp"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775074444250.webp"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/splash_screen.webp",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/splash_screen.webp",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-UP1Q8i/download.webp",
+    "downloadedExtension": "webp",
+    "converted": false,
+    "alphaCleanup": false
+  }
+}

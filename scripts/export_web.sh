@@ -15,7 +15,7 @@ require_preset "Web"
 RAW_DIR="${ROOT}/builds/web/raw"
 RELEASE_DIR="${ROOT}/builds/web/release"
 RAW_HTML="${RAW_DIR}/index.html"
-FINAL_ZIP="${ROOT}/builds/web/tamata-godot-template-arcade.zip"
+FINAL_ZIP="${ROOT}/builds/web/dorkanoid-arcade.zip"
 
 rm -rf "${RAW_DIR}" "${RELEASE_DIR}"
 mkdir -p "${RAW_DIR}" "${RELEASE_DIR}"

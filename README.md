@@ -1,22 +1,20 @@
-# Tamata Godot Template
+# Dorkanoid
 
-Web-first Godot `4.6.1` starter repo for KillaTamata arcade projects.
+Web-first Godot `4.6.1` brick breaker built as a KillaTamata media showcase.
 
-This template is intentionally neutral. It boots into a clean shell with:
+The project ships with:
 
-- a minimal `Main / World / GUI / Systems` scene layout
-- approved autoloads only
+- a `Main / World / GUI / Systems` root layout
+- one fully playable neon alley brick-breaker level
+- classic Arkanoid-style power drops including expand, catch, laser, break, disruption, slow, and extra life
 - a custom web export shell and browser bridge
-- a local config-driven shell startup flow
-- repo-local agent instructions and media workflow helpers
-
-It does not ship with a complex sample game. The default project is meant to be easy to replace and extend.
+- repo-local KT media helpers that can run in mock mode or authenticated generation mode
 
 ## Requirements
 
 - Godot `4.6.1` at `/Applications/Godot.app/Contents/MacOS/Godot` or available on `PATH`
 - matching Godot `4.6.1` export templates for web export
-- `node` for the local asset helper
+- `node` for the local KT media helper
 
 ## Quick Start
 
@@ -86,7 +84,7 @@ Start with a fresh history for your new game:
 rm -rf .git
 git init -b main
 git add .
-git commit -m "Initialize project from Tamata Godot Template"
+git commit -m "Initialize project from Dorkanoid"
 ```
 
 Then create a new empty GitHub repo and push to it.
@@ -182,7 +180,7 @@ Open the template in the Godot editor:
 
 On the first open, Godot may spend a short time importing assets and generating project metadata. That is normal.
 
-Once the editor opens, this template should load as a neutral shell project rather than a finished sample game.
+Once the editor opens, the project should load into the Dorkanoid gameplay shell.
 
 ### 6. Run the project validation checks
 
@@ -197,7 +195,7 @@ This script verifies that:
 - required project files exist
 - headless Godot import works
 - the project boots without obvious script/runtime errors
-- the local asset helper writes placeholder outputs
+- the local media helper still works in smoke-test mode
 - the web export succeeds and includes the arcade bundle files
 
 If this command finishes with `All checks passed.`, your local setup is in good shape.
@@ -206,7 +204,7 @@ If this command finishes with `All checks passed.`, your local setup is in good 
 
 After the editor is open and the checks pass, press Play in Godot to launch the main scene.
 
-You should see the neutral shell boot successfully.
+You should see the Dorkanoid splash screen and playable first level boot successfully.
 
 ### 8. Export the web build
 
@@ -219,7 +217,7 @@ When you are ready to produce the arcade-ready web bundle, run:
 This creates:
 
 - `builds/web/release/`
-- `builds/web/tamata-godot-template-arcade.zip`
+- `builds/web/dorkanoid-arcade.zip`
 
 The exported bundle includes:
 
@@ -239,6 +237,7 @@ For more detail, see `docs/troubleshooting.md`.
 ## Repo map
 
 - `game/scenes/app/`: entrypoint shell scenes
+- `game/scenes/gameplay/`: reserved for future gameplay scene expansion
 - `game/autoload/`: approved long-lived global services only
 - `game/scripts/services/`: browser bridge and session helpers
 - `web/shell/`: custom web shell and JS bridge
@@ -250,13 +249,14 @@ For more detail, see `docs/troubleshooting.md`.
 - `CLAUDE.md` is intentionally thin and points back to `AGENTS.md`.
 - `.cursor/rules/` contains concise Cursor rules.
 - `.agents/skills/killatamata-media/` and `.claude/skills/killatamata-media/` provide repo-local media workflow guidance.
+- `scripts/generate_showcase_assets.sh` generates the committed Dorkanoid art and audio set from the concept reference.
 
 ## Export output
 
 `./scripts/export_web.sh` produces:
 
 - an extracted web build at `builds/web/release/`
-- an arcade submission ZIP at `builds/web/tamata-godot-template-arcade.zip`
+- an arcade submission ZIP at `builds/web/dorkanoid-arcade.zip`
 
 The script stages `arcade.release.json`, `arcade_bridge.js`, and `arcade-cover.svg` into the exported bundle root.
 

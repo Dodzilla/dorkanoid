@@ -1,0 +1,195 @@
+{
+  "requestedAt": "2026-04-01T20:56:30.485Z",
+  "useMock": false,
+  "helperMode": "killatamata_completed",
+  "apiBase": "https://api.killatamata.com",
+  "type": "sprite",
+  "task": "image.generate",
+  "prompt": "Create a single front-facing orthographic breakable base brick sprite for a brick breaker. Match the silhouette and framing contract of the reference brick image: one centered rectangular tile only, no perspective, no side faces, no stacked parts, no multi-brick wall. Use premium neon arcade materials inspired by the concept art, with a mostly neutral light-silver to charcoal luminous surface designed to accept in-engine tinting, clean beveled edges, crisp highlights, and strong arcade readability. Put the area outside the brick on a flat solid chroma-green background for clean keying. No text and no scenery.",
+  "request": {
+    "input": {
+      "prompt": "Create a single front-facing orthographic breakable base brick sprite for a brick breaker. Match the silhouette and framing contract of the reference brick image: one centered rectangular tile only, no perspective, no side faces, no stacked parts, no multi-brick wall. Use premium neon arcade materials inspired by the concept art, with a mostly neutral light-silver to charcoal luminous surface designed to accept in-engine tinting, clean beveled edges, crisp highlights, and strong arcade readability. Put the area outside the brick on a flat solid chroma-green background for clean keying. No text and no scenery.",
+      "aspectRatio": "1:1",
+      "outputFormat": "png",
+      "referenceImages": [
+        {
+          "mimeType": "image/webp",
+          "inlineBase64Bytes": 629208
+        },
+        {
+          "mimeType": "image/png",
+          "inlineBase64Bytes": 935712
+        }
+      ],
+      "width": 1024,
+      "height": 1024,
+      "highDetail": true
+    },
+    "idempotencyKey": "dorkanoid-brick-prism-9360d520de",
+    "referenceCount": 2
+  },
+  "jobId": "6vzvrMqb5xOdUWUvEKsI",
+  "submitPayload": {
+    "billing": {
+      "pricingMeta": {
+        "height": 1024,
+        "highDetail": true,
+        "megapixels": 1,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 2,
+        "width": 1024
+      },
+      "stagedInputCount": 2,
+      "usdBalance": "584.137551",
+      "usdBalanceMicros": 584137551,
+      "usdCharged": "0.0225",
+      "usdChargedMicros": 22500
+    },
+    "durationEstimateMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "referenceImageCount": 2,
+      "task": "image.generate",
+      "width": 1024
+    },
+    "effectiveInput": {
+      "aspectRatio": "1:1",
+      "height": 1024,
+      "highDetail": true,
+      "outputFormat": "png",
+      "prompt": "Create a single front-facing orthographic breakable base brick sprite for a brick breaker. Match the silhouette and framing contract of the reference brick image: one centered rectangular tile only, no perspective, no side faces, no stacked parts, no multi-brick wall. Use premium neon arcade materials inspired by the concept art, with a mostly neutral light-silver to charcoal luminous surface designed to accept in-engine tinting, clean beveled edges, crisp highlights, and strong arcade readability. Put the area outside the brick on a flat solid chroma-green background for clean keying. No text and no scenery.",
+      "referenceImageHeights": [
+        1080,
+        669
+      ],
+      "referenceImageNeeds4MpCap": [
+        false,
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_fba4f7449b9fa743bd/image_generate_reference_1.webp",
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_fba4f7449b9fa743bd/image_generate_reference_2.png"
+      ],
+      "referenceImageWidths": [
+        1920,
+        927
+      ],
+      "upscale": false,
+      "width": 1024
+    },
+    "estimatedDurationSeconds": 23,
+    "externalJobId": "6vzvrMqb5xOdUWUvEKsI",
+    "inputAdjustments": [],
+    "ok": true,
+    "pricingMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "mode": "text2image_ref",
+      "model": "qwen_image",
+      "outputCount": 1,
+      "referenceImageCount": 2,
+      "width": 1024
+    },
+    "result": {
+      "jobId": "6vzvrMqb5xOdUWUvEKsI"
+    },
+    "stagedInputCount": 2,
+    "task": "image.generate",
+    "usdBalance": "584.137551",
+    "usdBalanceMicros": 584137551,
+    "usdCharged": "0.0225",
+    "usdChargedMicros": 22500
+  },
+  "pollPayload": {
+    "ok": true,
+    "task": "image.generate",
+    "externalJobId": "6vzvrMqb5xOdUWUvEKsI",
+    "status": "completed",
+    "result": {
+      "jobId": "6vzvrMqb5xOdUWUvEKsI",
+      "status": "completed"
+    },
+    "effectiveInput": {
+      "aspectRatio": "1:1",
+      "height": 1024,
+      "highDetail": true,
+      "outputFormat": "png",
+      "prompt": "Create a single front-facing orthographic breakable base brick sprite for a brick breaker. Match the silhouette and framing contract of the reference brick image: one centered rectangular tile only, no perspective, no side faces, no stacked parts, no multi-brick wall. Use premium neon arcade materials inspired by the concept art, with a mostly neutral light-silver to charcoal luminous surface designed to accept in-engine tinting, clean beveled edges, crisp highlights, and strong arcade readability. Put the area outside the brick on a flat solid chroma-green background for clean keying. No text... [truncated 24 chars]",
+      "referenceImageHeights": [
+        1080,
+        669
+      ],
+      "referenceImageNeeds4MpCap": [
+        false,
+        false
+      ],
+      "referenceImageUrls": [
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_fba4f7449b9fa743bd/image_generate_reference_1.webp",
+        "https://killatamata.b-cdn.net/user_content/temp_inputs/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/idem_fba4f7449b9fa743bd/image_generate_reference_2.png"
+      ],
+      "referenceImageWidths": [
+        1920,
+        927
+      ],
+      "upscale": false,
+      "width": 1024
+    },
+    "inputAdjustments": [],
+    "estimatedDurationSeconds": 23,
+    "durationEstimateMeta": {
+      "height": 1024,
+      "highDetail": true,
+      "megapixels": 1,
+      "referenceImageCount": 2,
+      "task": "image.generate",
+      "width": 1024
+    },
+    "billing": {
+      "usdChargedMicros": 22500,
+      "usdCharged": "0.0225",
+      "pricingMeta": {
+        "height": 1024,
+        "highDetail": true,
+        "megapixels": 1,
+        "mode": "text2image_ref",
+        "model": "qwen_image",
+        "outputCount": 1,
+        "referenceImageCount": 2,
+        "width": 1024
+      },
+      "stagedInputCount": 2
+    },
+    "createdAt": "2026-04-01T20:56:12.859Z",
+    "updatedAt": "2026-04-01T20:56:25.196Z",
+    "durationMs": 10275,
+    "outputFiles": [
+      {
+        "cdnUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076972531.png",
+        "path": "user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076972531.png"
+      }
+    ],
+    "outputUrl": "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076972531.png",
+    "generatedImageIds": {
+      "highres": "IIU0aMAo0FFep9GSB3P0"
+    },
+    "expectedOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076972531.png"
+    ],
+    "downloadableOutputUrls": [
+      "https://furgen-models.b-cdn.net/user_content/gallery/jx7c2p83d7h4hfbdfb9g8zy5qh818x4x/img_generate_jx7c2p83d7h4hfbdfb9g8zy5qh818x4x_1775076972531.png"
+    ],
+    "detailsIncluded": true
+  },
+  "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/brick_prism.png",
+  "download": {
+    "outputPath": "/Users/loops/Documents/GitHub/dorkanoid/game/assets/art/brick_prism.png",
+    "sourcePath": "/var/folders/bw/4t8__bvn103gv_cxd1bbd6s00000gn/T/dorkanoid-media-3GoDLS/download.png",
+    "downloadedExtension": "png",
+    "converted": true,
+    "alphaCleanup": true
+  }
+}

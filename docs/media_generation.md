@@ -12,8 +12,25 @@ The wrapper:
 
 - reads `.env.example` and `.env.local`
 - generates a local placeholder asset when `KILLATAMATA_USE_MOCK=true`
+- submits an authenticated KillaTamata job when `KILLATAMATA_USE_MOCK=false` and `KILLATAMATA_API_KEY` is present
+- supports both `image.generate` and `image.edit` jobs via `--edit-source <path>`
+- polls to completion, downloads the output, and writes a metadata manifest alongside it
+- converts music and SFX outputs into repo-friendly runtime formats when needed
+- postprocesses isolated sprite outputs by keying checkerboard or chroma-green matte backgrounds, cropping dead padding, and bleeding edge colors into transparent pixels to avoid runtime halos
 - writes files directly into the requested output directory
-- writes a metadata manifest alongside the outputs
+
+## Showcase batch
+
+Generate the curated Dorkanoid media set with:
+
+```bash
+./scripts/generate_showcase_assets.sh
+```
+
+That script uses `concept/generated/concept_final.webp` as the style anchor and writes the runtime asset set directly into:
+
+- `game/assets/art/`
+- `game/assets/audio/`
 
 ## Output locations
 
@@ -27,8 +44,9 @@ Each run writes `*-manifest.json` with:
 - request timestamp
 - media type and prompt
 - mock flag and helper mode
+- KT task, job id, and effective input when running real jobs
 - output path
-- replacement guidance for agent-generated assets
+- download and conversion details
 
 ## Safe usage rules
 
@@ -41,6 +59,6 @@ Each run writes `*-manifest.json` with:
 
 This helper is intentionally outside the Godot app runtime.
 
-- The standalone template does not call the KillaTamata Jobs API.
-- The helper exists to leave obvious placeholders and manifests in predictable locations.
-- Real asset generation should happen through your development agent and repo-local skill, then replace the placeholder files intentionally.
+- The Godot app itself does not call the KillaTamata Jobs API.
+- Media generation stays a development-time workflow.
+- Mock mode still exists for fast smoke tests, but the repo also supports authenticated KT generation for real committed showcase assets.

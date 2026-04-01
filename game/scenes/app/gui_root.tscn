@@ -1,6 +1,30 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://game/scripts/app/gui_root.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="1"]
+bg_color = Color(0.0313726, 0.0509804, 0.0862745, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.454902, 0.858824, 0.941176, 0.26)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="2"]
+bg_color = Color(0.0392157, 0.0588235, 0.101961, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.968627, 0.843137, 0.470588, 0.3)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [node name="GUI" type="CanvasLayer"]
 layer = 1
@@ -10,76 +34,110 @@ script = ExtResource("1")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 24.0
-offset_right = -24.0
-offset_bottom = -24.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
 
-[node name="ShellPanel" type="PanelContainer" parent="Root"]
+[node name="SidePanel" type="PanelContainer" parent="Root"]
+custom_minimum_size = Vector2(208, 0)
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("1")
 
-[node name="VBox" type="VBoxContainer" parent="Root/ShellPanel"]
+[node name="Padding" type="MarginContainer" parent="Root/SidePanel"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 
-[node name="TitleLabel" type="Label" parent="Root/ShellPanel/VBox"]
+[node name="Column" type="VBoxContainer" parent="Root/SidePanel/Padding"]
 layout_mode = 2
-text = "Tamata Godot Template"
-horizontal_alignment = 1
-theme_override_font_sizes/font_size = 30
-
-[node name="SubtitleLabel" type="Label" parent="Root/ShellPanel/VBox"]
-layout_mode = 2
-text = "Neutral web-first shell for vibe coding, browser embedding, and safe mock integration."
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 18
-
-[node name="SummaryLabel" type="Label" parent="Root/ShellPanel/VBox"]
-layout_mode = 2
-autowrap_mode = 3
-text = "Environment summary"
-theme_override_font_sizes/font_size = 18
-
-[node name="StatusLabel" type="Label" parent="Root/ShellPanel/VBox"]
-layout_mode = 2
-autowrap_mode = 3
-text = "Status summary"
-theme_override_font_sizes/font_size = 18
-
-[node name="Actions" type="GridContainer" parent="Root/ShellPanel/VBox"]
-layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/separation = 10
-columns = 2
 
-[node name="RefreshConfigButton" type="Button" parent="Root/ShellPanel/VBox/Actions"]
+[node name="ScoreValue" type="Label" parent="Root/SidePanel/Padding/Column"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 48)
-text = "Reload Config"
-theme_override_font_sizes/font_size = 18
+text = "SCORE 0000000"
+theme_override_colors/font_color = Color(0.929412, 0.976471, 1, 0.98)
+theme_override_font_sizes/font_size = 20
 
-[node name="AnalyticsButton" type="Button" parent="Root/ShellPanel/VBox/Actions"]
+[node name="LivesValue" type="Label" parent="Root/SidePanel/Padding/Column"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 48)
-text = "Analytics"
-theme_override_font_sizes/font_size = 18
+text = "PADDLES x3"
+theme_override_colors/font_color = Color(1, 0.913725, 0.796078, 0.96)
+theme_override_font_sizes/font_size = 15
 
-[node name="FullscreenButton" type="Button" parent="Root/ShellPanel/VBox/Actions"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 48)
-text = "Fullscreen"
-theme_override_font_sizes/font_size = 18
-
-[node name="IntegrationLabel" type="Label" parent="Root/ShellPanel/VBox"]
+[node name="StatusValue" type="Label" parent="Root/SidePanel/Padding/Column"]
 layout_mode = 2
 autowrap_mode = 3
-text = "Integration"
-theme_override_font_sizes/font_size = 18
+text = "1 ball • 0 bricks"
+theme_override_colors/font_color = Color(0.760784, 0.909804, 1, 0.9)
+theme_override_font_sizes/font_size = 14
 
-[node name="LogsLabel" type="RichTextLabel" parent="Root/ShellPanel/VBox"]
+[node name="PowerValue" type="Label" parent="Root/SidePanel/Padding/Column"]
+visible = false
 layout_mode = 2
-fit_content = true
-scroll_active = false
-bbcode_enabled = true
-custom_minimum_size = Vector2(0, 180)
-theme_override_font_sizes/normal_font_size = 18
-text = "[code]Logs[/code]"
+autowrap_mode = 3
+text = "Systems: Base loadout"
+theme_override_colors/font_color = Color(0.968627, 0.92549, 0.792157, 0.94)
+theme_override_font_sizes/font_size = 13
+
+[node name="OverlayPanel" type="PanelContainer" parent="Root/SidePanel/Padding/Column"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("2")
+
+[node name="VBox" type="VBoxContainer" parent="Root/SidePanel/Padding/Column/OverlayPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Root/SidePanel/Padding/Column/OverlayPanel/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Dorkanoid"
+theme_override_font_sizes/font_size = 24
+
+[node name="Body" type="Label" parent="Root/SidePanel/Padding/Column/OverlayPanel/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+text = "Body"
+theme_override_font_sizes/font_size = 14
+
+[node name="Hint" type="Label" parent="Root/SidePanel/Padding/Column/OverlayPanel/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+text = "Hint"
+theme_override_colors/font_color = Color(0.968627, 0.937255, 0.827451, 0.92)
+theme_override_font_sizes/font_size = 12
+
+[node name="Spacer" type="Control" parent="Root/SidePanel/Padding/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Buttons" type="VBoxContainer" parent="Root/SidePanel/Padding/Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RestartButton" type="Button" parent="Root/SidePanel/Padding/Column/Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+text = "Restart"
+theme_override_font_sizes/font_size = 13
+
+[node name="MuteButton" type="Button" parent="Root/SidePanel/Padding/Column/Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+text = "Mute"
+theme_override_font_sizes/font_size = 13
+
+[node name="FullscreenButton" type="Button" parent="Root/SidePanel/Padding/Column/Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+text = "Fullscreen"
+theme_override_font_sizes/font_size = 13
