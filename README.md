@@ -62,11 +62,13 @@ You can confirm that with:
 ls
 ```
 
-### 2. Make this your own Git repo and publish it to GitHub
+### 2. Optionally make this your own Git repo and publish it to GitHub
+
+This step is not required to run the project locally. It is just a good way to save your project online, keep backups, and make it easier to collaborate later.
 
 If you used GitHub's `Use this template` button and cloned your new repo, you already have your own remote and can skip to step 3.
 
-If you cloned the template repo directly and now want to turn it into your own project, choose one of these paths.
+If you cloned the template repo directly and now want to turn it into your own project on GitHub, choose one of these paths.
 
 Keep the existing commit history:
 
