@@ -20,7 +20,7 @@ window.KillatamataArcade = {
 - `session.updated`
   - payload: `{ sessionId?, playerDisplayName?, authToken?, roles?[] }`
 - `config.updated`
-  - payload: `{ environment?, environmentName?, websocketUrl?, theme? }`
+  - payload: `{ environment?, environmentName?, theme? }`
 - `bridge.ping`
   - payload: `{ requestId }`
 - `launch.context`

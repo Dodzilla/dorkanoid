@@ -12,7 +12,6 @@
 - `game/autoload/`: `app_state.gd`, `audio_service.gd`, `feature_flags.gd`
 - `game/scripts/services/browser_bridge.gd`: host-page bridge wrapper
 - `game/scripts/services/session_context.gd`: session normalization
-- `game/scripts/network/`: WebSocket helpers
 - `web/shell/`: custom export shell and `arcade_bridge.js`
 - `scripts/`: canonical commands for dev, checks, and export
 
@@ -29,7 +28,6 @@
 - Prefer scene-local logic over new autoloads.
 - Keep the root structure simple: `Main / World / GUI / Systems`.
 - Keep shell startup config local unless a real integration requires otherwise.
-- Use WebSocket only for real-time state or collaboration.
 - Keep browser bridge logic out of gameplay scripts.
 - Do not call production KillaTamata endpoints in tests or demos by default.
 - Keep asset generation outside the running app. Use the development agent workflow for real assets.

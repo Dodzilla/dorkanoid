@@ -9,7 +9,6 @@ var bridge_status: Dictionary = {
 	"status": "inactive",
 	"last_message": ""
 }
-var websocket_status: String = "idle"
 var last_error: String = ""
 var logs: Array[String] = []
 
@@ -32,11 +31,6 @@ func set_session(payload: Dictionary) -> void:
 
 func set_bridge_status(payload: Dictionary) -> void:
 	bridge_status = payload.duplicate(true)
-	state_changed.emit()
-
-
-func set_websocket_status(value: String) -> void:
-	websocket_status = value
 	state_changed.emit()
 
 

@@ -132,7 +132,6 @@
 
   const defaultConfig = {
     environment: "local",
-    websocketUrl: "",
   };
   setConfig(defaultConfig);
 })();

@@ -21,17 +21,15 @@ func _connect_button(node_name: String, method_name: String) -> void:
 
 func _refresh_view() -> void:
 	var env := FeatureFlags.describe()
-	_summary_label.text = "Environment: %s\nWebSocket: %s\nPlayer: %s" % [
+	_summary_label.text = "Environment: %s\nPlayer: %s" % [
 		env.get("environment", ""),
-		env.get("websocket_url", ""),
 		env.get("player_name", "")
 	]
 
 	var config_env := String(AppState.runtime_config.get("environment", "not set"))
 	var session_id := String(AppState.session.get("session_id", "none"))
-	_status_label.text = "Bridge: %s | WebSocket: %s | Config: %s | Session: %s" % [
+	_status_label.text = "Bridge: %s | Config: %s | Session: %s" % [
 		AppState.bridge_status.get("status", "inactive"),
-		AppState.websocket_status,
 		config_env,
 		session_id
 	]

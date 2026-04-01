@@ -1,15 +1,12 @@
 extends Node
 
 @onready var _browser_bridge: BrowserBridge = $Systems/BrowserBridge
-@onready var _realtime_socket: RealtimeSocket = $Systems/RealtimeSocket
 
 
 func _ready() -> void:
 	add_to_group("template_root")
 	_browser_bridge.bridge_state_changed.connect(_on_bridge_state_changed)
 	_browser_bridge.host_message_received.connect(_on_host_message_received)
-	_realtime_socket.connection_state_changed.connect(_on_websocket_state_changed)
-	_realtime_socket.json_message_received.connect(_on_socket_message_received)
 	call_deferred("_boot")
 
 
@@ -31,8 +28,7 @@ func refresh_runtime_config() -> void:
 		"bridgeContract": {
 			"hostToGame": ["session.updated", "config.updated", "bridge.ping", "launch.context"],
 			"gameToHost": ["game.ready", "game.config_updated", "game.analytics", "game.debug"]
-		},
-		"websocketUrl": FeatureFlags.get_websocket_url()
+		}
 	}
 	if not AppState.session.is_empty():
 		payload["session"] = AppState.session.duplicate(true)
@@ -76,15 +72,3 @@ func _on_host_message_received(message: Dictionary) -> void:
 			"message": "bridge.pong",
 			"requestId": payload.get("requestId", "")
 		})
-
-
-func _on_websocket_state_changed(state: String) -> void:
-	AppState.set_websocket_status(state)
-
-
-func _on_socket_message_received(payload: Variant) -> void:
-	AppState.log_message("Socket message received.")
-	_browser_bridge.send_to_host("game.debug", {
-		"message": "socket_message",
-		"payload": payload
-	})

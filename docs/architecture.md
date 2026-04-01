@@ -9,8 +9,7 @@ Main
 ├── World
 ├── GUI
 └── Systems
-    ├── BrowserBridge
-    └── RealtimeSocket
+    └── BrowserBridge
 ```
 
 ## Responsibilities
@@ -34,7 +33,6 @@ Scene-local logic should stay in scenes and scripts under `game/scenes/` and `ga
 
 - `game/scripts/services/browser_bridge.gd`: host-page message queue and analytics/fullscreen hooks
 - `game/scripts/services/session_context.gd`: session normalization
-- `game/scripts/network/realtime_socket.gd`: minimal WebSocket wrapper for future real-time features
 
 ## Browser bridge fit
 

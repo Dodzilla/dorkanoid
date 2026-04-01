@@ -46,6 +46,8 @@ cd my-game
 
 If you downloaded a ZIP instead, unzip it first, then `cd` into the extracted folder.
 
+For a brand new game project, prefer a repo created with GitHub's template flow or a fresh repo initialized locally. A GitHub fork is usually the wrong fit unless you explicitly want to preserve an upstream fork relationship with this template repo.
+
 When you are in the right folder, you should see files such as:
 
 - `project.godot`
@@ -60,7 +62,51 @@ You can confirm that with:
 ls
 ```
 
-### 2. Do the easy first-time setup
+### 2. Make this your own Git repo and publish it to GitHub
+
+If you used GitHub's `Use this template` button and cloned your new repo, you already have your own remote and can skip to step 3.
+
+If you cloned the template repo directly and now want to turn it into your own project, choose one of these paths.
+
+Keep the existing commit history:
+
+```bash
+git remote rename origin template
+git remote add origin https://github.com/<your-user-or-org>/my-game.git
+git push -u origin main
+```
+
+This keeps the template remote available as `template` in case you want to pull later fixes from it.
+
+Start with a fresh history for your new game:
+
+```bash
+rm -rf .git
+git init -b main
+git add .
+git commit -m "Initialize project from Tamata Godot Template"
+```
+
+Then create a new empty GitHub repo and push to it.
+
+If you use the GitHub CLI:
+
+```bash
+gh repo create my-game --public --source=. --remote=origin --push
+```
+
+Use `--private` instead of `--public` if that fits your project better.
+
+If you create the repo in the GitHub web UI instead, use the empty repo URL they give you:
+
+```bash
+git remote add origin https://github.com/<your-user-or-org>/my-game.git
+git push -u origin main
+```
+
+Before your first commit, it is fine to edit the repo name, README title, package/export names, and shell text so the project no longer looks like the template. This repo already ignores common local-only files such as `.godot/`, `.env.local`, and `builds/`.
+
+### 3. Do the easy first-time setup
 
 If you are on macOS and want the least intimidating path, use this:
 
@@ -105,7 +151,7 @@ The export templates should be installed into:
 ~/Library/Application Support/Godot/export_templates/4.6.1.stable/
 ```
 
-### 3. Check your local environment file
+### 4. Check your local environment file
 
 This repo uses local config for shell startup by default. It does not require a local API just to boot.
 
@@ -120,12 +166,11 @@ cp .env.example .env.local
 You usually do not need to change anything in `.env.local` just to get started. The defaults are:
 
 - `TAMATA_ENVIRONMENT=local`
-- `KILLATAMATA_WEBSOCKET_URL=ws://localhost:8787/ws`
 - `TAMATA_PLAYER_NAME="Template Pilot"`
 
 Keep `.env.local` for machine-specific changes and do not commit secrets into the repo.
 
-### 4. Open the project in Godot
+### 5. Open the project in Godot
 
 Open the template in the Godot editor:
 
@@ -137,7 +182,7 @@ On the first open, Godot may spend a short time importing assets and generating 
 
 Once the editor opens, this template should load as a neutral shell project rather than a finished sample game.
 
-### 5. Run the project validation checks
+### 6. Run the project validation checks
 
 Run the repo's full setup check:
 
@@ -155,13 +200,13 @@ This script verifies that:
 
 If this command finishes with `All checks passed.`, your local setup is in good shape.
 
-### 6. Run the project
+### 7. Run the project
 
 After the editor is open and the checks pass, press Play in Godot to launch the main scene.
 
 You should see the neutral shell boot successfully.
 
-### 7. Export the web build
+### 8. Export the web build
 
 When you are ready to produce the arcade-ready web bundle, run:
 
@@ -180,7 +225,7 @@ The exported bundle includes:
 - `arcade_bridge.js`
 - `arcade-cover.svg`
 
-### 8. If something fails
+### 9. If something fails
 
 Start with these common fixes:
 
@@ -194,7 +239,6 @@ For more detail, see `docs/troubleshooting.md`.
 - `game/scenes/app/`: entrypoint shell scenes
 - `game/autoload/`: approved long-lived global services only
 - `game/scripts/services/`: browser bridge and session helpers
-- `game/scripts/network/`: WebSocket helpers
 - `web/shell/`: custom web shell and JS bridge
 - `docs/`: architecture, contract, media, deployment, testing
 
