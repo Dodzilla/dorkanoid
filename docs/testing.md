@@ -21,8 +21,11 @@ This validates:
 1. `./scripts/dev.sh --editor`
 2. Press play and confirm the game shows:
    - the Dorkanoid splash panel
-   - a playable one-level brick-breaker board
+   - the splash screen with unlocked-stage buttons
+   - the selected campaign level with a centered intro popup
+   - a playable square-block board after dismissing the intro
    - score, lives, and power-up HUD updates
+   - level progression that advances to a new briefing after a clear
 3. In a browser export, verify:
    - the custom shell loads
    - host-to-game session updates do not break gameplay boot

@@ -4,12 +4,16 @@ signal hud_state_changed(payload: Dictionary)
 signal overlay_state_changed(payload: Dictionary)
 
 const DEFAULT_CANVAS := Vector2(1280.0, 720.0)
-const BRICK_COLUMNS := 13
-const BRICK_ROW_GAP := 0.0
-const BRICK_COLUMN_GAP := 0.0
+const BRICK_COLUMNS := 17
+const BRICK_ROW_GAP := 2.0
+const BRICK_COLUMN_GAP := 2.0
+const BRICK_VERTICAL_FRACTION := 0.43
+const MIN_BRICK_EDGE := 28.0
+const MAX_BRICK_EDGE := 82.0
 const HUD_PANEL_WIDTH := 220.0
 const HUD_PANEL_GAP := 12.0
 const BASE_LIVES := 3
+const BASE_BALL_RADIUS := 6.5
 const BASE_BALL_SPEED := 448.0
 const SLOW_BALL_SPEED := 350.0
 const MAX_BALL_SPEED := 686.0
@@ -45,25 +49,45 @@ const POWERUP_COLORS := {
 	"slow": Color("4cc9f0"),
 	"player": Color("80ed99")
 }
-const LEVEL_PATTERN := [
-	".RRRRVVVRRRR.",
-	"RRAAAASSAAAAR",
-	"RRAAVVSSVVAAR",
-	"VVVVCVSSVCVVV",
-	".VVCCCVVCCCVV",
-	"..CCVVVVVVCC."
-]
-const LEVEL_DROPS := {
-	"0:5": "laser",
-	"0:8": "player",
-	"1:1": "expand",
-	"1:6": "slow",
-	"1:7": "break",
-	"1:12": "disruption",
-	"2:4": "slow",
-	"3:9": "laser",
-	"4:3": "expand",
-	"4:10": "disruption"
+const LEVELS_PATH := "res://game/data/level_progression.json"
+const SAVE_PATH := "user://progress.cfg"
+const SAVE_SECTION := "campaign"
+const SAVE_KEY_HIGHEST_UNLOCKED := "highest_unlocked_level"
+const BLOCK_TUTORIALS := {
+	"R": "Ruby Voltage slices cleanly and falls in one hit.",
+	"A": "Amber Flare is a simple warm-toned breaker built for straight reads.",
+	"V": "Violet Shard pushes angled crystal reads and sharper rebound lanes.",
+	"C": "Cobalt Node has tighter paneling but still drops in one hit.",
+	"P": "Plasma Bloom is loud, bright, and easy to track in crowded walls.",
+	"T": "Teal Circuit keeps the face clean so speed changes stay readable.",
+	"N": "Night Glass is darker and demands cleaner tracking under pressure.",
+	"E": "Ember Core is a tougher hot block that survives two hits.",
+	"S": "Steel Spine is armored and must be cracked twice.",
+	"Q": "Quartz Shell is a two-hit shield block with a premium crystal face.",
+	"I": "Ion Forge is a heavy three-hit anchor that stalls weak lanes.",
+	"G": "Gold Relic is indestructible and locks the route in place."
+}
+const BLOCK_NAMES := {
+	"R": "Ruby Voltage",
+	"A": "Amber Flare",
+	"V": "Violet Shard",
+	"C": "Cobalt Node",
+	"P": "Plasma Bloom",
+	"T": "Teal Circuit",
+	"N": "Night Glass",
+	"E": "Ember Core",
+	"S": "Steel Spine",
+	"Q": "Quartz Shell",
+	"I": "Ion Forge",
+	"G": "Gold Relic"
+}
+const POWERUP_TUTORIALS := {
+	"expand": "Wide Paddle stretches the catch surface and calms the lane.",
+	"slow": "Slow Pulse drops the current ball speed and buys time.",
+	"player": "Extra Life awards one more paddle.",
+	"laser": "Twin Laser lets the primary input fire beams while active.",
+	"break": "Breakthrough lets the ball keep driving through breakable blocks.",
+	"disruption": "Disruption splits the run into a controlled multiball."
 }
 const ART_PATHS := {
 	"background": "res://game/assets/art/gameplay_background.webp",
@@ -71,6 +95,18 @@ const ART_PATHS := {
 	"paddle": "res://game/assets/art/paddle_core.png",
 	"paddle_laser": "res://game/assets/art/paddle_laser.png",
 	"ball": "res://game/assets/art/ball_orb.png",
+	"block_amber_flare": "res://game/assets/art/block_amber_flare.png",
+	"block_cobalt_node": "res://game/assets/art/block_cobalt_node.png",
+	"block_ember_core": "res://game/assets/art/block_ember_core.png",
+	"block_gold_relic": "res://game/assets/art/block_gold_relic.png",
+	"block_ion_forge": "res://game/assets/art/block_ion_forge.png",
+	"block_night_glass": "res://game/assets/art/block_night_glass.png",
+	"block_plasma_bloom": "res://game/assets/art/block_plasma_bloom.png",
+	"block_quartz_shell": "res://game/assets/art/block_quartz_shell.png",
+	"block_ruby_voltage": "res://game/assets/art/block_ruby_voltage.png",
+	"block_steel_spine": "res://game/assets/art/block_steel_spine.png",
+	"block_teal_circuit": "res://game/assets/art/block_teal_circuit.png",
+	"block_violet_shard": "res://game/assets/art/block_violet_shard.png",
 	"brick_base": "res://game/assets/art/brick_prism.png",
 	"brick_steel": "res://game/assets/art/brick_steel.png",
 	"brick_gold": "res://game/assets/art/brick_gold.png",
@@ -91,24 +127,30 @@ const AUDIO_PATHS := {
 	"game_over": "res://game/assets/audio/sfx_game_over.wav"
 }
 const BRICK_STYLES := {
-	"R": {"kind": "normal", "hp": 1, "score": 110, "tint": Color("d7263d")},
-	"A": {"kind": "normal", "hp": 1, "score": 125, "tint": Color("ffca3a")},
-	"V": {"kind": "normal", "hp": 1, "score": 140, "tint": Color("9d4edd")},
-	"C": {"kind": "normal", "hp": 1, "score": 155, "tint": Color("3a86ff")},
-	"S": {"kind": "steel", "hp": 2, "score": 220, "tint": Color("d9e2ec")},
-	"G": {"kind": "gold", "hp": 999, "score": 0, "tint": Color("f7b32b")}
+	"R": {"kind": "normal", "hp": 1, "score": 110, "tint": Color("d7263d"), "texture": "block_ruby_voltage"},
+	"A": {"kind": "normal", "hp": 1, "score": 125, "tint": Color("ffca3a"), "texture": "block_amber_flare"},
+	"V": {"kind": "normal", "hp": 1, "score": 140, "tint": Color("9d4edd"), "texture": "block_violet_shard"},
+	"C": {"kind": "normal", "hp": 1, "score": 155, "tint": Color("3a86ff"), "texture": "block_cobalt_node"},
+	"P": {"kind": "normal", "hp": 1, "score": 170, "tint": Color("f15bb5"), "texture": "block_plasma_bloom"},
+	"T": {"kind": "normal", "hp": 1, "score": 185, "tint": Color("00bbf9"), "texture": "block_teal_circuit"},
+	"N": {"kind": "normal", "hp": 1, "score": 200, "tint": Color("4361ee"), "texture": "block_night_glass"},
+	"S": {"kind": "steel", "hp": 2, "score": 230, "tint": Color("d9e2ec"), "texture": "block_steel_spine"},
+	"Q": {"kind": "steel", "hp": 2, "score": 250, "tint": Color("e0fbfc"), "texture": "block_quartz_shell"},
+	"I": {"kind": "steel", "hp": 3, "score": 285, "tint": Color("8ecae6"), "texture": "block_ion_forge"},
+	"E": {"kind": "normal", "hp": 2, "score": 240, "tint": Color("fb5607"), "texture": "block_ember_core"},
+	"G": {"kind": "gold", "hp": 999, "score": 0, "tint": Color("f7b32b"), "texture": "block_gold_relic"}
 }
 
 
 class BallState:
 	var position := Vector2.ZERO
 	var velocity := Vector2.ZERO
-	var radius := 13.0
+	var radius := BASE_BALL_RADIUS
 	var attached := true
 	var attach_offset := Vector2.ZERO
 	var trail: Array = []
 
-	func _init(start_position: Vector2, start_radius: float = 13.0) -> void:
+	func _init(start_position: Vector2, start_radius: float = BASE_BALL_RADIUS) -> void:
 		position = start_position
 		radius = start_radius
 		trail = []
@@ -121,6 +163,7 @@ class BrickState:
 	var hp := 1
 	var score := 100
 	var tint := Color.WHITE
+	var texture_key := "brick_base"
 	var rect := Rect2()
 	var alive := true
 	var powerup := ""
@@ -155,6 +198,7 @@ var _paddle_size := Vector2(210.0, 28.0)
 var _paddle_position := Vector2.ZERO
 var _paddle_velocity := Vector2.ZERO
 var _mouse_x := 640.0
+var _mouse_position := DEFAULT_CANVAS * 0.5
 var _use_mouse_control := false
 var _phase := "splash"
 var _paused := false
@@ -179,6 +223,12 @@ var _powerups: Array = []
 var _lasers: Array = []
 var _sparks: Array = []
 var _rain_streaks: Array = []
+var _level_definitions: Array = []
+var _current_level: Dictionary = {}
+var _current_level_index := 0
+var _current_level_columns := 8
+var _current_level_rows := 4
+var _highest_unlocked_level := 0
 var _effect_timers := {
 	"expand": 0.0,
 	"laser": 0.0,
@@ -190,6 +240,8 @@ var _effect_timers := {
 func _ready() -> void:
 	add_to_group("brick_breaker_world")
 	randomize()
+	_load_campaign()
+	_load_progress()
 	_refresh_viewport(Rect2(Vector2.ZERO, DEFAULT_CANVAS))
 	_load_media()
 	_setup_audio()
@@ -203,9 +255,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_use_mouse_control = true
 		_mouse_x = event.position.x
+		_mouse_position = event.position
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_use_mouse_control = true
 		_mouse_x = event.position.x
+		_mouse_position = event.position
 		_primary_action_pressed = true
 	elif event.is_action_pressed("ui_accept"):
 		_primary_action_pressed = true
@@ -228,14 +282,21 @@ func _physics_process(delta: float) -> void:
 
 	if _phase == "splash":
 		if _consume_primary_action():
-			restart_game()
+			start_unlocked_level(_highest_unlocked_level)
 		_emit_hud()
 		queue_redraw()
 		return
 
-	if _phase in ["level_clear", "game_over"]:
+	if _phase == "level_intro":
 		if _consume_primary_action():
-			restart_game()
+			_start_level_serve()
+		_emit_hud()
+		queue_redraw()
+		return
+
+	if _phase in ["campaign_complete", "game_over"]:
+		if _consume_primary_action():
+			return_to_splash()
 		_emit_hud()
 		queue_redraw()
 		return
@@ -258,8 +319,8 @@ func _physics_process(delta: float) -> void:
 			_launch_attached_balls()
 		elif _phase == "playing" and _effect_timers["laser"] > 0.0:
 			_fire_lasers()
-		elif _phase in ["level_clear", "game_over"]:
-			restart_game()
+		elif _phase in ["campaign_complete", "game_over"]:
+			return_to_splash()
 
 	if _phase == "playing" and _balls.is_empty():
 		_handle_life_lost()
@@ -293,21 +354,29 @@ func _draw() -> void:
 
 
 func restart_game() -> void:
+	start_unlocked_level(0)
+
+
+func start_unlocked_level(level_index: int) -> void:
 	_score = 0
 	_lives = BASE_LIVES
 	_combo_chain = 0
 	_lasers.clear()
 	_powerups.clear()
 	_sparks.clear()
+	_balls.clear()
 	_clear_effects()
-	_build_level()
-	_reset_paddle()
-	_spawn_ball(true)
-	_phase = "serve"
+	_current_level_index = 0
 	_paused = false
-	_announcement("Launch the ball and clear the alley.")
 	_start_music()
+	_stage_level(clampi(level_index, 0, _highest_unlocked_level))
+
+
+func return_to_splash() -> void:
+	_phase = "splash"
+	_paused = false
 	_emit_overlay()
+	_emit_hud()
 
 
 func toggle_mute() -> void:
@@ -324,6 +393,8 @@ func get_hud_state() -> Dictionary:
 		"balls": _balls.size(),
 		"bricks_remaining": _remaining_breakables,
 		"combo": _combo_chain,
+		"level": _current_level_index + 1,
+		"level_name": _current_level_name(),
 		"powerups": _active_powerup_strings(),
 		"message": _announcement_text,
 		"muted": _audio_muted
@@ -336,6 +407,7 @@ func get_overlay_state() -> Dictionary:
 	var body := ""
 	var hint := ""
 	var visible := false
+	var placement := "side"
 
 	if _paused:
 		return {
@@ -343,41 +415,55 @@ func get_overlay_state() -> Dictionary:
 			"title": "Paused",
 			"body": "Neon rain keeps falling while the game clock is frozen.",
 			"hint": "Press Esc to resume or R to restart the run.",
-			"accent": Color("ffd166")
+			"accent": Color("ffd166"),
+			"placement": "side"
 		}
 
 	match _phase:
 		"splash":
 			visible = true
 			title = "Dorkanoid"
-			body = "A glossy late-night brick breaker built for the web and tuned around a neon rain alley mood."
-			hint = "Move with mouse or A/D and arrow keys. Click or press Space to start."
+			body = "A glossy late-night brick breaker built for the web and tuned around a neon rain alley mood. Choose any unlocked stage to jump back in."
+			hint = "Press Space to continue from your highest unlocked stage, or choose a stage below."
 			accent = Color("7bdff2")
+			placement = "center"
+		"level_intro":
+			visible = true
+			title = _current_level_name()
+			body = _level_intro_body()
+			hint = "Press Space or click to continue. The next prompt returns you to the serve state."
+			accent = Color("ffd166")
+			placement = "center"
 		"serve":
 			visible = true
 			title = "Prime The Shot"
-			body = "The paddle is charged and the ball is magnet-locked. Set your lane and launch."
+			body = "Stage %d is live. The paddle is charged, the ball is magnet-locked, and %d breakable blocks are waiting." % [_current_level_index + 1, _remaining_breakables]
 			hint = "Space or click launches. While laser mode is active, the same input fires twin beams."
 			accent = Color("f15bb5")
-		"level_clear":
+		"campaign_complete":
 			visible = true
-			title = "Level Cleared"
-			body = "The entire wall is gone. Score chase complete for this showcase board."
-			hint = "Press Space, click, or R to run it again."
+			title = "Campaign Clear"
+			body = "Every sector in the square-block campaign is down. You cleared the full progression wall."
+			hint = "Press Space or click to return to the stage select menu. Press R to restart from Level 1."
 			accent = Color("80ed99")
+			placement = "center"
 		"game_over":
 			visible = true
 			title = "System Down"
-			body = "You ran out of paddles before the alley surrendered."
-			hint = "Press Space, click, or R to restart."
+			body = "You ran out of paddles on stage %d before the alley surrendered." % (_current_level_index + 1)
+			hint = "Press Space or click to return to the stage select menu. Press R to restart from Level 1."
 			accent = Color("ff595e")
+			placement = "center"
 
 	return {
 		"visible": visible,
 		"title": title,
 		"body": body,
 		"hint": hint,
-		"accent": accent
+		"accent": accent,
+		"placement": placement,
+		"showcase_items": _level_intro_showcase_items() if _phase == "level_intro" else [],
+		"menu_items": _splash_menu_items() if _phase == "splash" else []
 	}
 
 
@@ -389,6 +475,222 @@ func _emit_overlay() -> void:
 	overlay_state_changed.emit(get_overlay_state())
 
 
+func _load_campaign() -> void:
+	_level_definitions.clear()
+	if not FileAccess.file_exists(LEVELS_PATH):
+		push_error("Missing campaign data: %s" % LEVELS_PATH)
+		return
+
+	var payload: Variant = JSON.parse_string(FileAccess.get_file_as_string(LEVELS_PATH))
+	if not (payload is Dictionary):
+		push_error("Invalid campaign JSON in %s" % LEVELS_PATH)
+		return
+
+	var levels_variant: Variant = payload.get("levels", [])
+	if levels_variant is Array:
+		_level_definitions = levels_variant
+	if _level_definitions.is_empty():
+		push_error("Campaign data did not contain any levels.")
+		return
+
+	_set_current_level(0)
+
+
+func _load_progress() -> void:
+	var config := ConfigFile.new()
+	var error := config.load(SAVE_PATH)
+	if error != OK:
+		_highest_unlocked_level = 0
+		return
+	_highest_unlocked_level = clampi(int(config.get_value(SAVE_SECTION, SAVE_KEY_HIGHEST_UNLOCKED, 0)), 0, max(0, _level_definitions.size() - 1))
+
+
+func _save_progress() -> void:
+	var config := ConfigFile.new()
+	config.set_value(SAVE_SECTION, SAVE_KEY_HIGHEST_UNLOCKED, _highest_unlocked_level)
+	config.save(SAVE_PATH)
+
+
+func _unlock_level(level_index: int) -> void:
+	var normalized_level := clampi(level_index, 0, max(0, _level_definitions.size() - 1))
+	if normalized_level <= _highest_unlocked_level:
+		return
+	_highest_unlocked_level = normalized_level
+	_save_progress()
+	if _phase == "splash":
+		_emit_overlay()
+
+
+func _set_current_level(level_index: int) -> void:
+	if _level_definitions.is_empty():
+		_current_level = {}
+		_current_level_index = 0
+		_current_level_columns = BRICK_COLUMNS
+		_current_level_rows = 1
+		return
+
+	_current_level_index = clampi(level_index, 0, _level_definitions.size() - 1)
+	_current_level = _level_definitions[_current_level_index] as Dictionary
+	var patterns := _current_level.get("patterns", []) as Array
+	_current_level_columns = max(1, int(_current_level.get("columns", BRICK_COLUMNS)))
+	_current_level_rows = max(1, patterns.size())
+
+
+func _stage_level(level_index: int) -> void:
+	_set_current_level(level_index)
+	_unlock_level(level_index)
+	_clear_effects()
+	_powerups.clear()
+	_lasers.clear()
+	_sparks.clear()
+	_balls.clear()
+	_combo_chain = 0
+	_laser_cooldown = 0.0
+	_paused = false
+	_refresh_viewport(Rect2(Vector2.ZERO, _viewport_size if _viewport_size != Vector2.ZERO else DEFAULT_CANVAS))
+	_build_level()
+	_reset_paddle()
+	_spawn_ball(true)
+	_phase = "level_intro"
+	_announcement("Stage %d briefing ready." % (_current_level_index + 1), 2.2)
+	_emit_overlay()
+	_emit_hud()
+
+
+func _start_level_serve() -> void:
+	_phase = "serve"
+	_snap_attached_balls_to_paddle()
+	_announcement("Stage %d armed. Launch when ready." % (_current_level_index + 1), 2.0)
+	_emit_overlay()
+
+
+func _advance_to_next_level() -> void:
+	var next_level_index := _current_level_index + 1
+	_play_sfx("level_clear")
+	if next_level_index >= _level_definitions.size():
+		_phase = "campaign_complete"
+		_announcement("All sectors cleared. The alley is yours.", 3.2)
+		_emit_overlay()
+		return
+
+	_announcement("Stage %d cleared. Next sector opening." % (_current_level_index + 1), 2.8)
+	_stage_level(next_level_index)
+
+
+func _splash_menu_items() -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	for level_index in range(min(_level_definitions.size(), _highest_unlocked_level + 1)):
+		var level := _level_definitions[level_index] as Dictionary
+		items.append({
+			"index": level_index,
+			"title": "Stage %02d" % (level_index + 1),
+			"subtitle": String(level.get("name", "Level %d" % (level_index + 1))),
+			"is_latest": level_index == _highest_unlocked_level
+		})
+	return items
+
+
+func _current_level_patterns() -> Array:
+	return _current_level.get("patterns", []) as Array
+
+
+func _current_level_drops() -> Dictionary:
+	return _current_level.get("drops", {}) as Dictionary
+
+
+func _current_level_drop_pool() -> Array:
+	return _current_level.get("random_powerups", []) as Array
+
+
+func _current_level_drop_chance() -> float:
+	return float(_current_level.get("drop_chance", 0.10))
+
+
+func _current_level_speed_bonus() -> float:
+	return float(_current_level.get("speed_bonus", 0.0))
+
+
+func _current_level_name() -> String:
+	return String(_current_level.get("name", "Level %d" % (_current_level_index + 1)))
+
+
+func _level_intro_body() -> String:
+	var sections: Array[String] = []
+	var intro_text := String(_current_level.get("intro", ""))
+	if intro_text != "":
+		sections.append(intro_text)
+
+	var new_blocks := _current_level.get("new_blocks", []) as Array
+	if not new_blocks.is_empty():
+		var lines: Array[String] = ["New blocks:"]
+		for symbol_variant in new_blocks:
+			var symbol := String(symbol_variant)
+			lines.append("• %s" % BLOCK_TUTORIALS.get(symbol, symbol))
+		sections.append("\n".join(lines))
+
+	var new_powerups := _current_level.get("new_powerups", []) as Array
+	if not new_powerups.is_empty():
+		var lines: Array[String] = ["New power drops:"]
+		for power_variant in new_powerups:
+			var powerup := String(power_variant)
+			lines.append("• %s" % POWERUP_TUTORIALS.get(powerup, POWERUP_NAMES.get(powerup, powerup)))
+		sections.append("\n".join(lines))
+
+	var active_drops := _active_stage_drop_names()
+	if not active_drops.is_empty():
+		sections.append("Active drops this stage: %s." % ", ".join(active_drops))
+
+	return "\n\n".join(sections)
+
+
+func _level_intro_showcase_items() -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	var new_blocks := _current_level.get("new_blocks", []) as Array
+	for symbol_variant in new_blocks:
+		var symbol := String(symbol_variant)
+		var style := BRICK_STYLES.get(symbol, {}) as Dictionary
+		var texture_key := String(style.get("texture", "brick_base"))
+		items.append({
+			"kind": "block",
+			"title": String(BLOCK_NAMES.get(symbol, symbol)),
+			"summary": String(BLOCK_TUTORIALS.get(symbol, symbol)),
+			"texture_path": String(ART_PATHS.get(texture_key, ART_PATHS["brick_base"])),
+			"tint": style.get("tint", Color.WHITE)
+		})
+
+	var new_powerups := _current_level.get("new_powerups", []) as Array
+	for power_variant in new_powerups:
+		var powerup := String(power_variant)
+		items.append({
+			"kind": "powerup",
+			"title": String(POWERUP_NAMES.get(powerup, powerup.capitalize())),
+			"summary": String(POWERUP_TUTORIALS.get(powerup, powerup)),
+			"texture_path": String(ART_PATHS["powerup_capsule"]),
+			"tint": POWERUP_COLORS.get(powerup, Color.WHITE),
+			"badge": String(POWERUP_LABELS.get(powerup, "?"))
+		})
+
+	return items
+
+
+func _active_stage_drop_names() -> Array[String]:
+	var names: Array[String] = []
+	var seen: Dictionary = {}
+	for drop_variant in _current_level_drop_pool():
+		var powerup := String(drop_variant)
+		if seen.has(powerup):
+			continue
+		seen[powerup] = true
+		names.append(String(POWERUP_NAMES.get(powerup, powerup.capitalize())))
+	for powerup_variant in _current_level_drops().values():
+		var powerup := String(powerup_variant)
+		if seen.has(powerup):
+			continue
+		seen[powerup] = true
+		names.append(String(POWERUP_NAMES.get(powerup, powerup.capitalize())))
+	return names
+
+
 func _enter_splash() -> void:
 	_phase = "splash"
 	_paused = false
@@ -397,6 +699,8 @@ func _enter_splash() -> void:
 	_lasers.clear()
 	_powerups.clear()
 	_sparks.clear()
+	_set_current_level(0)
+	_refresh_viewport(Rect2(Vector2.ZERO, _viewport_size if _viewport_size != Vector2.ZERO else DEFAULT_CANVAS))
 	_build_level()
 	_reset_paddle()
 	_spawn_ball(true)
@@ -406,9 +710,11 @@ func _enter_splash() -> void:
 func _build_level() -> void:
 	_bricks.clear()
 	_remaining_breakables = 0
+	var level_patterns := _current_level_patterns()
+	var level_drops := _current_level_drops()
 
-	for row in range(LEVEL_PATTERN.size()):
-		var row_pattern := String(LEVEL_PATTERN[row])
+	for row in range(level_patterns.size()):
+		var row_pattern := String(level_patterns[row])
 		for col in range(row_pattern.length()):
 			var symbol := row_pattern.substr(col, 1)
 			if symbol == ".":
@@ -422,7 +728,8 @@ func _build_level() -> void:
 			brick.hp = int(style.get("hp", 1))
 			brick.score = int(style.get("score", 100))
 			brick.tint = style.get("tint", Color.WHITE)
-			brick.powerup = String(LEVEL_DROPS.get("%d:%d" % [row, col], ""))
+			brick.texture_key = String(style.get("texture", "brick_base"))
+			brick.powerup = String(level_drops.get("%d:%d" % [row, col], ""))
 			if brick.kind != "gold":
 				_remaining_breakables += 1
 			_bricks.append(brick)
@@ -431,7 +738,7 @@ func _build_level() -> void:
 
 
 func _layout_bricks() -> void:
-	var total_width := BRICK_COLUMNS * _brick_size.x + (BRICK_COLUMNS - 1) * BRICK_COLUMN_GAP
+	var total_width := _current_level_columns * _brick_size.x + (_current_level_columns - 1) * BRICK_COLUMN_GAP
 	var start_x := _arena_rect.position.x + (_arena_rect.size.x - total_width) * 0.5
 	var start_y := _arena_rect.position.y + clampf(_viewport_size.y * 0.003, 1.0, 4.0)
 
@@ -456,6 +763,15 @@ func _spawn_ball(attached: bool) -> void:
 	else:
 		ball.velocity = Vector2(0.0, -_ball_target_speed()).rotated(randf_range(-0.24, 0.24))
 	_balls = [ball]
+
+
+func _snap_attached_balls_to_paddle() -> void:
+	for ball in _balls:
+		if not ball.attached:
+			continue
+		ball.position = _attached_ball_position(ball.attach_offset)
+		ball.velocity = Vector2.ZERO
+		ball.trail = [ball.position]
 
 
 func _update_paddle(delta: float) -> void:
@@ -578,17 +894,18 @@ func _launch_attached_balls() -> void:
 	if _balls.is_empty():
 		return
 
-	var spread: Array = [-0.12, 0.0, 0.12]
-	var launch_index: int = 0
 	for ball in _balls:
 		if not ball.attached:
 			continue
-		var x_bias: float = clampf(ball.attach_offset.x / maxf(1.0, _paddle_size.x * 0.5), -1.0, 1.0)
-		var direction: Vector2 = Vector2(x_bias * 0.82 + float(spread[min(launch_index, spread.size() - 1)]), -1.0).normalized()
+		var aim_target := _mouse_position
+		aim_target.x = clampf(aim_target.x, _arena_rect.position.x + 12.0, _arena_rect.end.x - 12.0)
+		aim_target.y = clampf(aim_target.y, _arena_rect.position.y + 12.0, ball.position.y - 24.0)
+		var direction: Vector2 = (aim_target - ball.position).normalized()
+		if direction == Vector2.ZERO or direction.y >= -0.08:
+			direction = Vector2(0.0, -1.0)
 		ball.attached = false
 		ball.velocity = direction * _ball_target_speed()
 		ball.trail.clear()
-		launch_index += 1
 
 	_phase = "playing"
 	_play_sfx("launch")
@@ -690,14 +1007,11 @@ func _damage_brick(brick: BrickState, from_laser: bool) -> void:
 
 	if brick.powerup != "":
 		_spawn_powerup(brick.powerup, brick.rect.get_center())
-	elif randf() < 0.10:
+	elif randf() < _current_level_drop_chance():
 		_spawn_powerup(_random_powerup(), brick.rect.get_center())
 
 	if _remaining_breakables <= 0:
-		_phase = "level_clear"
-		_play_sfx("level_clear")
-		_announcement("All breakers offline. Alley cleared.")
-		_emit_overlay()
+		_advance_to_next_level()
 
 
 func _spawn_powerup(powerup_type: String, at_position: Vector2) -> void:
@@ -781,11 +1095,13 @@ func _clear_effects() -> void:
 func _reset_paddle() -> void:
 	_paddle_position = Vector2(_arena_rect.get_center().x, _paddle_rest_y())
 	_mouse_x = _paddle_position.x
+	_mouse_position = Vector2(_paddle_position.x, _paddle_position.y - 180.0)
 	_paddle_velocity = Vector2.ZERO
+	_snap_attached_balls_to_paddle()
 
 
 func _attached_ball_position(offset: Vector2) -> Vector2:
-	return _paddle_position + Vector2(offset.x, -_paddle_size.y * 0.7 - 14.0)
+	return _paddle_position + Vector2(offset.x, -_paddle_size.y * 0.7 - BASE_BALL_RADIUS - 2.0)
 
 
 func _paddle_rest_y() -> float:
@@ -802,6 +1118,7 @@ func _adjust_ball_speed(ball: BallState, delta: float) -> void:
 
 func _ball_target_speed() -> float:
 	var target := SLOW_BALL_SPEED if _effect_timers["slow"] > 0.0 else BASE_BALL_SPEED
+	target += _current_level_speed_bonus()
 	target += minf(150.0, float((_score / 500)) * 6.0)
 	if _effect_timers["break"] > 0.0:
 		target += 70.0
@@ -824,8 +1141,10 @@ func _active_powerup_strings() -> Array[String]:
 
 
 func _random_powerup() -> String:
-	var pool := ["expand", "laser", "break", "disruption", "slow"]
-	return pool[randi_range(0, pool.size() - 1)]
+	var pool := _current_level_drop_pool()
+	if pool.is_empty():
+		pool = ["expand"]
+	return String(pool[randi_range(0, pool.size() - 1)])
 
 
 func _announcement(message: String, duration: float = 2.4) -> void:
@@ -956,10 +1275,10 @@ func _refresh_viewport(viewport_rect: Rect2) -> void:
 			_viewport_size.y * 0.975
 		)
 	)
-	_brick_size = Vector2(
-		floor((_arena_rect.size.x - (BRICK_COLUMNS - 1) * BRICK_COLUMN_GAP) / BRICK_COLUMNS),
-		clampf(_viewport_size.y * 0.046, 30.0, 40.0)
-	)
+	var width_based_size: float = floor((_arena_rect.size.x - (_current_level_columns - 1) * BRICK_COLUMN_GAP) / maxf(1.0, float(_current_level_columns)))
+	var height_based_size: float = floor((_viewport_size.y * BRICK_VERTICAL_FRACTION - (_current_level_rows - 1) * BRICK_ROW_GAP) / maxf(1.0, float(_current_level_rows)))
+	var brick_edge := clampf(minf(width_based_size, height_based_size), MIN_BRICK_EDGE, MAX_BRICK_EDGE)
+	_brick_size = Vector2(brick_edge, brick_edge)
 	_base_paddle_size = Vector2(
 		clampf(_arena_rect.size.x * 0.115, 160.0, 220.0),
 		clampf(_viewport_size.y * 0.028, 20.0, 28.0)
@@ -1064,19 +1383,38 @@ func _draw_bricks(offset: Vector2) -> void:
 			continue
 		var brick_rect: Rect2 = _offset_rect(brick.rect, offset * 0.25)
 		var brick_color: Color = brick.tint.lightened(brick.flash * 0.45)
-		var texture_key: String = "brick_base"
-		if brick.kind == "steel":
-			texture_key = "brick_steel"
-		elif brick.kind == "gold":
-			texture_key = "brick_gold"
+		var drew_texture := _draw_trimmed_texture(brick.texture_key, brick_rect)
+		if not drew_texture:
+			var fallback_texture_key := _fallback_brick_texture_key(brick.kind)
+			var fallback_modulate := Color.WHITE if brick.kind == "gold" else brick_color
+			drew_texture = _draw_trimmed_texture(fallback_texture_key, brick_rect, fallback_modulate)
 
-		if not _draw_trimmed_texture(texture_key, brick_rect, brick_color):
+		if not drew_texture:
 			draw_rect(brick_rect, brick_color.darkened(0.22), true)
 			draw_rect(brick_rect.grow(-3.0), brick_color, true)
 			draw_rect(brick_rect, Color(1.0, 1.0, 1.0, 0.35), false, 2.0)
 
-		if brick.kind == "steel" and brick.hp == 2:
-			draw_line(brick_rect.position + Vector2(10.0, brick_rect.size.y * 0.55), brick_rect.end - Vector2(10.0, brick_rect.size.y * 0.45), Color("f8f9fa"), 2.0)
+		if brick.flash > 0.0:
+			draw_rect(brick_rect.grow(-2.0), Color(1.0, 1.0, 1.0, 0.08 + brick.flash * 0.16), true)
+			draw_rect(brick_rect, Color(1.0, 1.0, 1.0, 0.18 + brick.flash * 0.18), false, 2.0)
+
+		if brick.hp > 1 and not drew_texture:
+			for armor_index in range(brick.hp - 1):
+				var y := brick_rect.position.y + brick_rect.size.y * (0.38 + armor_index * 0.16)
+				draw_line(
+					Vector2(brick_rect.position.x + 8.0, y),
+					Vector2(brick_rect.end.x - 8.0, y),
+					Color("f8f9fa"),
+					2.0
+				)
+
+
+func _fallback_brick_texture_key(kind: String) -> String:
+	if kind == "steel":
+		return "brick_steel"
+	if kind == "gold":
+		return "brick_gold"
+	return "brick_base"
 
 
 func _draw_paddle(offset: Vector2) -> void:
@@ -1104,8 +1442,8 @@ func _draw_balls(offset: Vector2) -> void:
 		var size: Vector2 = Vector2(ball.radius * 2.9, ball.radius * 2.9)
 		if not _draw_trimmed_texture("ball", Rect2(center - size * 0.5, size)):
 			draw_circle(center, ball.radius * 1.1, Color("ffffff"))
-			draw_circle(center + Vector2(-4.0, -4.0), ball.radius * 0.54, Color("f15bb5"))
-			draw_circle(center + Vector2(3.0, 3.0), ball.radius * 0.42, Color("7bdff2"))
+			draw_circle(center + Vector2(-ball.radius * 0.32, -ball.radius * 0.32), ball.radius * 0.54, Color("f15bb5"))
+			draw_circle(center + Vector2(ball.radius * 0.24, ball.radius * 0.24), ball.radius * 0.42, Color("7bdff2"))
 
 
 func _draw_lasers(offset: Vector2) -> void:
@@ -1213,7 +1551,7 @@ func _consume_primary_action() -> bool:
 
 
 func _toggle_pause() -> void:
-	if _phase in ["splash", "level_clear", "game_over"]:
+	if _phase in ["splash", "level_intro", "campaign_complete", "game_over"]:
 		return
 	_paused = not _paused
 	_emit_overlay()

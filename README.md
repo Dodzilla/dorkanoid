@@ -5,7 +5,7 @@ Web-first Godot `4.6.1` brick breaker built as a KillaTamata media showcase.
 The project ships with:
 
 - a `Main / World / GUI / Systems` root layout
-- one fully playable neon alley brick-breaker level
+- an eight-level neon alley brick-breaker campaign with staged tutorials and persistent stage unlocks
 - classic Arkanoid-style power drops including expand, catch, laser, break, disruption, slow, and extra life
 - a custom web export shell and browser bridge
 - repo-local KT media helpers that can run in mock mode or authenticated generation mode
@@ -204,7 +204,7 @@ If this command finishes with `All checks passed.`, your local setup is in good 
 
 After the editor is open and the checks pass, press Play in Godot to launch the main scene.
 
-You should see the Dorkanoid splash screen and playable first level boot successfully.
+You should see the Dorkanoid splash screen, any previously unlocked stage buttons, and the selected campaign level boot with its intro popup successfully.
 
 ### 8. Export the web build
 
@@ -250,6 +250,19 @@ For more detail, see `docs/troubleshooting.md`.
 - `.cursor/rules/` contains concise Cursor rules.
 - `.agents/skills/killatamata-media/` and `.claude/skills/killatamata-media/` provide repo-local media workflow guidance.
 - `scripts/generate_showcase_assets.sh` generates the committed Dorkanoid art and audio set from the concept reference.
+- `scripts/generate_block_candidates.sh` generates the square block review set and builds `game/assets/generated/block_candidates/review.html`.
+
+## Square Block Review
+
+Run:
+
+```bash
+./scripts/generate_block_candidates.sh
+```
+
+That command creates `8` KT-generated `512x512` square sprite candidates for each block family defined in `game/data/block_catalog.json`, writes the outputs into `game/assets/generated/block_candidates/`, and builds a standalone review page at `game/assets/generated/block_candidates/review.html`.
+
+The review page lets you select one preferred candidate per block and copy the resulting selection JSON to the clipboard.
 
 ## Export output
 

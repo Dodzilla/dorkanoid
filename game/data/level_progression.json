@@ -1,0 +1,260 @@
+{
+  "levels": [
+    {
+      "name": "Level 1 · Warmup Lattice",
+      "columns": 8,
+      "patterns": [
+        "..RAAR..",
+        ".RAAARR.",
+        ".RRAARR.",
+        "..RAAR.."
+      ],
+      "drops": {
+        "1:3": "expand"
+      },
+      "random_powerups": [
+        "expand"
+      ],
+      "drop_chance": 0.04,
+      "speed_bonus": -95.0,
+      "intro": "The opener uses oversized square blocks and a gentler launch speed so you can settle into the new 1:1 wall spacing.",
+      "new_blocks": [
+        "R",
+        "A"
+      ],
+      "new_powerups": [
+        "expand"
+      ]
+    },
+    {
+      "name": "Level 2 · Prism Lanes",
+      "columns": 9,
+      "patterns": [
+        ".RAVCVAR.",
+        "RAVVCVVAR",
+        "VVRCCCRVV",
+        ".RAVCVAR."
+      ],
+      "drops": {
+        "1:1": "expand",
+        "1:4": "slow"
+      },
+      "random_powerups": [
+        "expand",
+        "slow"
+      ],
+      "drop_chance": 0.05,
+      "speed_bonus": -65.0,
+      "intro": "More lanes are opening, but the board is still roomy. This stage introduces cleaner angle changes and your first tempo-control drop.",
+      "new_blocks": [
+        "V",
+        "C"
+      ],
+      "new_powerups": [
+        "slow"
+      ]
+    },
+    {
+      "name": "Level 3 · Bloom Circuit",
+      "columns": 10,
+      "patterns": [
+        ".TAPVVPAT.",
+        "RPTTAATTPR",
+        "APVVTTVVPA",
+        "RPTTAATTPR",
+        ".TAPVVPAT."
+      ],
+      "drops": {
+        "1:4": "player",
+        "2:1": "expand",
+        "2:8": "slow"
+      },
+      "random_powerups": [
+        "expand",
+        "slow",
+        "player"
+      ],
+      "drop_chance": 0.06,
+      "speed_bonus": -35.0,
+      "intro": "The wall gets denser here, but you also start seeing recovery tools. Hold the lane and cash in the support drops when they appear.",
+      "new_blocks": [
+        "P",
+        "T"
+      ],
+      "new_powerups": [
+        "player"
+      ]
+    },
+    {
+      "name": "Level 4 · Shadow Ember",
+      "columns": 11,
+      "patterns": [
+        "..NEPTPEN..",
+        ".NTEVAVETN.",
+        "REPNNANNPER",
+        ".NTEVAVETN.",
+        "..NEPTPEN.."
+      ],
+      "drops": {
+        "1:5": "laser",
+        "2:3": "player",
+        "2:7": "slow"
+      },
+      "random_powerups": [
+        "expand",
+        "slow",
+        "player",
+        "laser"
+      ],
+      "drop_chance": 0.07,
+      "speed_bonus": 0.0,
+      "intro": "The alley starts fighting back now. Darker plates tighten the reads, and the laser system gives you a way to cut lanes open from range.",
+      "new_blocks": [
+        "N",
+        "E"
+      ],
+      "new_powerups": [
+        "laser"
+      ]
+    },
+    {
+      "name": "Level 5 · Steel Spine",
+      "columns": 12,
+      "patterns": [
+        "..SSAAVVSS..",
+        ".SVRPPPPRVS.",
+        "SSVCTTTTCVSS",
+        "SAVPSSSSPVAS",
+        ".SVPEEEPVSS.",
+        "..SSAAVVSS.."
+      ],
+      "drops": {
+        "1:5": "break",
+        "2:2": "laser",
+        "3:9": "player"
+      },
+      "random_powerups": [
+        "expand",
+        "slow",
+        "player",
+        "laser",
+        "break"
+      ],
+      "drop_chance": 0.08,
+      "speed_bonus": 20.0,
+      "intro": "Armored blocks enter the stack here. You now have to respect multi-hit plating, and Breakthrough lets the ball punch through resistance.",
+      "new_blocks": [
+        "S"
+      ],
+      "new_powerups": [
+        "break"
+      ]
+    },
+    {
+      "name": "Level 6 · Quartz Screen",
+      "columns": 13,
+      "patterns": [
+        "..QQTTPTTQQ..",
+        ".QSVVQQQVVSQ.",
+        "QQTPNQQQNPTQQ",
+        ".QSVQEEEQVSQ.",
+        ".QSVVQQQVVSQ.",
+        "..QQTTPTTQQ.."
+      ],
+      "drops": {
+        "1:6": "disruption",
+        "2:3": "break",
+        "3:9": "laser",
+        "4:6": "player"
+      },
+      "random_powerups": [
+        "expand",
+        "slow",
+        "player",
+        "laser",
+        "break",
+        "disruption"
+      ],
+      "drop_chance": 0.09,
+      "speed_bonus": 40.0,
+      "intro": "Shielded crystal blocks widen the wall and take two clean hits to strip. Multiball enters the rotation here, so lane control matters much more.",
+      "new_blocks": [
+        "Q"
+      ],
+      "new_powerups": [
+        "disruption"
+      ]
+    },
+    {
+      "name": "Level 7 · Ion Vault",
+      "columns": 14,
+      "patterns": [
+        "..IIQQTTQQII..",
+        ".IQSSPPPPSSQI.",
+        "IQQTTIIIITTQQI",
+        "ISPPQIIIQPPSSI",
+        "IQQTEIIIETQQQI",
+        ".IQSSPPPPSSQI.",
+        "..IIQQTTQQII.."
+      ],
+      "drops": {
+        "1:6": "disruption",
+        "2:4": "break",
+        "3:7": "player",
+        "4:9": "laser",
+        "5:6": "slow"
+      },
+      "random_powerups": [
+        "expand",
+        "slow",
+        "player",
+        "laser",
+        "break",
+        "disruption"
+      ],
+      "drop_chance": 0.1,
+      "speed_bonus": 65.0,
+      "intro": "Ion Forge anchors are three-hit blocks, so the wall takes longer to crack. By this point every previously unlocked power system can appear.",
+      "new_blocks": [
+        "I"
+      ],
+      "new_powerups": []
+    },
+    {
+      "name": "Level 8 · Relic Lock",
+      "columns": 15,
+      "patterns": [
+        "..GGIQTPTQIGG..",
+        ".GQSIIVVVIISQG.",
+        "GITTQGGGGQTTITG",
+        "IQPENGGGGNEPQII",
+        "GITSQGIIIGQSTIG",
+        "IQPENGGGGNEPQII",
+        ".GQSIIVVVIISQG.",
+        "..GGIQTPTQIGG.."
+      ],
+      "drops": {
+        "1:7": "player",
+        "2:3": "laser",
+        "2:11": "break",
+        "4:7": "disruption",
+        "5:5": "slow"
+      },
+      "random_powerups": [
+        "expand",
+        "slow",
+        "player",
+        "laser",
+        "break",
+        "disruption"
+      ],
+      "drop_chance": 0.11,
+      "speed_bonus": 95.0,
+      "intro": "Gold Relics are indestructible anchors. They lock the geometry in place, force tighter rebounds, and demand that you route around them.",
+      "new_blocks": [
+        "G"
+      ],
+      "new_powerups": []
+    }
+  ]
+}

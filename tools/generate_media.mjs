@@ -596,11 +596,23 @@ async function fileHasAlpha(filePath) {
 }
 
 async function postprocessSprite(inputPath, outputPath) {
-  await runCommand("python3", [
+  const args = [
     path.join(path.dirname(new URL(import.meta.url).pathname), "postprocess_sprite.py"),
     inputPath,
     outputPath,
-  ]);
+  ];
+
+  if (process.env.POSTPROCESS_PADDING_RATIO) {
+    args.push("--padding-ratio", process.env.POSTPROCESS_PADDING_RATIO);
+  }
+  if (process.env.POSTPROCESS_BACKGROUND_LUMA_MIN) {
+    args.push("--background-luma-min", process.env.POSTPROCESS_BACKGROUND_LUMA_MIN);
+  }
+  if (process.env.POSTPROCESS_BACKGROUND_CHROMA_MAX) {
+    args.push("--background-chroma-max", process.env.POSTPROCESS_BACKGROUND_CHROMA_MAX);
+  }
+
+  await runCommand("python3", args);
 }
 
 async function downloadOutput({

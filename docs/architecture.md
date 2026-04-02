@@ -15,8 +15,8 @@ Main
 ## Responsibilities
 
 - `Main`: shell initialization, service wiring, and runtime config refresh
-- `World`: the brick-breaker game board, one curated level, input handling, power-up system, particles, and asset hooks
-- `GUI`: score/lives HUD, overlay panels, and shell controls for restart, mute, and fullscreen
+- `World`: the brick-breaker campaign, level progression, persistent unlock tracking, intro tutorials, input handling, power-up system, particles, and asset hooks
+- `GUI`: score/lives HUD, side overlay panels, centered intro popups, and shell controls for restart, mute, and fullscreen
 - `Systems`: local root-only services that do not belong in autoloads
 
 ## Autoload policy
@@ -31,9 +31,10 @@ Scene-local logic should stay in scenes and scripts under `game/scenes/` and `ga
 
 ## Gameplay notes
 
-- The game loop currently lives in `game/scripts/app/world_root.gd` to keep the playable first level local to the scene.
+- The game loop currently lives in `game/scripts/app/world_root.gd` to keep the full campaign local to the scene.
+- Campaign structure lives in `game/data/level_progression.json`, including board widths, layouts, guaranteed drops, and tutorial text for newly introduced systems.
 - Asset loading is path-driven and optional; missing files fall back to code-drawn visuals so the repo still boots before a real KT asset run.
-- KT-generated art and audio are expected in `game/assets/art/` and `game/assets/audio/`.
+- Accepted gameplay art and audio live in `game/assets/art/` and `game/assets/audio/`. Candidate review runs stay under `game/assets/generated/`.
 
 ## Service boundaries
 

@@ -32,6 +32,24 @@ That script uses `concept/generated/concept_final.webp` as the style anchor and 
 - `game/assets/art/`
 - `game/assets/audio/`
 
+## Square block review batch
+
+Generate the square block candidate set with:
+
+```bash
+./scripts/generate_block_candidates.sh
+```
+
+That workflow:
+
+- uses authenticated KT generation at `512x512` with no upscale
+- creates `8` candidates for each entry in `game/data/block_catalog.json`
+- writes candidate PNGs plus manifests into `game/assets/generated/block_candidates/`
+- copies the first available candidate for each block into `game/assets/generated/block_candidates/selected/`
+- builds a standalone review page at `game/assets/generated/block_candidates/review.html`
+
+The generated review page lets you pick one candidate per block and copy the resulting selection JSON to the clipboard. Accepted gameplay sprites should then be promoted into `game/assets/art/` for runtime use.
+
 ## Output locations
 
 - Development-time generated assets: `game/assets/generated/`

@@ -1,6 +1,7 @@
 .godot/
 .import/
 .DS_Store
+game/assets/generated/block_candidates/
 .env
 .env.*
 !.env.example
